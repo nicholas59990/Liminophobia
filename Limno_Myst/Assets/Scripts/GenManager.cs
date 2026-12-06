@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections.Generic;
+using System.Collections;
 
 public class GenManager : MonoBehaviour
 {
@@ -12,7 +13,7 @@ public class GenManager : MonoBehaviour
     [SerializeField] private GameObject EmptyRoomPrefab; // The prefab for an empty room, used to fill in gaps in the grid
     [SerializeField] private GameObject BarrierPrefab; // The prefab for a barrier, used to block off areas of the grid
     [SerializeField] private GameObject SpawnRoomPrefab, ExitRoomPrefab; // The prefabs for the spawn and exit rooms, used to place them in the grid
-    [SerializeField] private GameObject PlayerObject;
+    // [SerializeField] private GameObject PlayerObject;
     private GameObject spawnRoom;
     public List<GameObject> GeneratedRooms; // A list to keep track of all the rooms that have been generated in the grid
 
@@ -25,9 +26,13 @@ public class GenManager : MonoBehaviour
     private float currentPositionX, currentPositionZ, positionTracker, currentRoomIndex; // The current X and Z coordinates in the grid and a tracker for how many rooms have been placed in the current row
     [SerializeField] private float roomSize = 7f; // The size of each room, used to calculate the next position in the grid
 
-    private void Start()
+    private IEnumerator Start()
     {
         GenerateWorld();
+
+        // Wait one frame so DontDestroy can remove any duplicate player first
+        yield return null;
+
         SpawnPlayer();
     }
 
@@ -108,9 +113,11 @@ public class GenManager : MonoBehaviour
 
     private void SpawnPlayer()
     {
-        PlayerObject.SetActive(false); //Deactivates the player object
-        PlayerObject.transform.position = new Vector3(spawnRoom.transform.position.x, spawnRoom.transform.position.y + 1.5f, spawnRoom.transform.position.z); //Moves the player object to the position of the spawn room and raises it by 1.5 unit on the Y axis
-        PlayerObject.SetActive(true); //Activates the player object
+        // Find the player that is actually alive (the one carried over from the previous scene)
+        GameObject player = GameObject.FindWithTag("Player");
+        player.SetActive(false); //Deactivates the player object
+        player.transform.position = new Vector3(spawnRoom.transform.position.x, spawnRoom.transform.position.y + 1.5f, spawnRoom.transform.position.z); //Moves the player object to the position of the spawn room and raises it by 1.5 unit on the Y axis
+        player.SetActive(true); //Activates the player object
     }
 
     public void NextState()

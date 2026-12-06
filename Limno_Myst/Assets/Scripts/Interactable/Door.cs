@@ -14,7 +14,6 @@ public class Door : MonoBehaviour, IInteractable
     // Tick this if opening the door finishes the current objective
     [SerializeField] private bool completesObjective = false;
 
-    // TODO Add the next objective which is repair the exit door 
     // The next objective to show
     [SerializeField] private string nextObjective = "";
 
@@ -107,13 +106,11 @@ public class Door : MonoBehaviour, IInteractable
             ObjectiveHUD.Instance.CompleteObjective();
         }
 
-        // TODO add the repair later
-        /*
+        
         // Show the next objective
         if (nextObjective != "")
         {
             ObjectiveHUD.Instance.SetObjective(nextObjective);
         }
-        */
     }
 }
