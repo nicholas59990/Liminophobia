@@ -120,10 +120,10 @@ public class PlayerMovement : MonoBehaviour
         float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity;
 
         // Rotate the player horizontally
-        transform.Rotate(0f, mouseX, 0f);
+        transform.Rotate(0f, mouseX *Time.timeScale, 0f);
 
         // Limit how far the camera can look up or down
-        angle = Mathf.Clamp(angle - mouseY, -60f, 60f);
+        angle = Mathf.Clamp((angle - mouseY)*Time.timeScale, -60f, 60f);
 
         // Rotate the camera if one has been assigned
         if (playerCamera != null)
