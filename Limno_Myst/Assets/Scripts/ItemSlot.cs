@@ -124,8 +124,14 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler
             }
 
             inventoryManager.UseItem(itemName);
+            inventoryManager.PlayUseSound();
+            
             this.quantity -= 1;
             quantityText.text = this.quantity.ToString();
+
+            // Also update the hotbar
+            inventoryManager.UpdateHotbarQuantity(itemName, this.quantity);
+
             if (this.quantity <= 0)
             {
                 EmptySlot();

@@ -13,6 +13,9 @@ public class InventoryManager : MonoBehaviour
     // Sound to play when player drops a item
     [SerializeField] public AudioClip dropSound;
 
+    // Sound to play when using an item from inventory or hotbar
+    [SerializeField] public AudioClip useSound;
+
     // Used to check if player hiding or in a transition
     private PlayerMovement playerMovement;
 
@@ -178,6 +181,16 @@ public class InventoryManager : MonoBehaviour
         }
     }
 
+    // Plays the use sound
+    public void PlayUseSound()
+    {
+        if (useSound != null)
+        {
+            // AudioSource.PlayClipAtPoint(useSound, transform.position);
+            AudioSource.PlayClipAtPoint(useSound, Camera.main.transform.position);
+        }
+    }
+
     // Called when the player clicks a hotbar slot while an item is selected in the inventory
     public void AssignToHotbar(int hotbarIndex, ItemSlot sourceSlot)
     {
@@ -240,9 +253,28 @@ public class InventoryManager : MonoBehaviour
         // Actually use the item (Calls ItemSO.UseItem here)
         UseItem(slot.itemName);
 
+        // Play sound
+        PlayUseSound();
+
         // Reduce quantity
         slot.quantity--;
         slot.quantityText.text = slot.quantity.ToString();
+
+        // Also reduce the same item in the main inventory
+        for (int i = 0; i < itemSlot.Length; i++)
+        {
+            if (itemSlot[i].itemName == slot.itemName && itemSlot[i].quantity > 0)
+            {
+                itemSlot[i].quantity--;
+                itemSlot[i].quantityText.text = itemSlot[i].quantity.ToString();
+
+                if (itemSlot[i].quantity <= 0)
+                {
+                    itemSlot[i].EmptySlot();
+                }
+                break;
+            }
+        }
 
         // Clear the slot if it reaches zero
         if (slot.quantity <= 0)
@@ -259,6 +291,25 @@ public class InventoryManager : MonoBehaviour
             if (hotbarSlots[i].itemName == itemName)
             {
                 hotbarSlots[i].EmptySlot();
+            }
+        }
+    }
+
+   // Updates the quantity of an item on the hotbar 
+   // when it is used from the main inventory
+   public void UpdateHotbarQuantity(string itemName, int newQuantity)
+    {
+        for (int i = 0; i < hotbarSlots.Length; i++)
+        {
+            if (hotbarSlots[i].itemName == itemName)
+            {
+                hotbarSlots[i].quantity = newQuantity;
+                hotbarSlots[i].quantityText.text = newQuantity.ToString();
+
+                if (newQuantity <= 0)
+                {
+                    hotbarSlots[i].EmptySlot();
+                }
             }
         }
     }

@@ -1,0 +1,120 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &9060507828822430830
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 3087d2b0b9e1c7a40905dcc16334be28, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 35
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3087d2b0b9e1c7a40905dcc16334be28, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 35
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3087d2b0b9e1c7a40905dcc16334be28, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 35
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3087d2b0b9e1c7a40905dcc16334be28, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 508.36
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3087d2b0b9e1c7a40905dcc16334be28, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3087d2b0b9e1c7a40905dcc16334be28, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 422
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3087d2b0b9e1c7a40905dcc16334be28, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3087d2b0b9e1c7a40905dcc16334be28, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3087d2b0b9e1c7a40905dcc16334be28, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3087d2b0b9e1c7a40905dcc16334be28, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3087d2b0b9e1c7a40905dcc16334be28, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3087d2b0b9e1c7a40905dcc16334be28, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3087d2b0b9e1c7a40905dcc16334be28, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 3087d2b0b9e1c7a40905dcc16334be28, type: 3}
+      propertyPath: m_Name
+      value: Battery_Big
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3087d2b0b9e1c7a40905dcc16334be28, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7695756944483892842}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3087d2b0b9e1c7a40905dcc16334be28, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1189564174614442584}
+  m_SourcePrefab: {fileID: 100100000, guid: 3087d2b0b9e1c7a40905dcc16334be28, type: 3}
+--- !u!1 &8177422072093763903 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 3087d2b0b9e1c7a40905dcc16334be28, type: 3}
+  m_PrefabInstance: {fileID: 9060507828822430830}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &7695756944483892842
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8177422072093763903}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.00076889544, y: 0.0007688953, z: 0.001179136}
+  m_Center: {x: -0.0000075209236, y: 0.000018157192, z: 0.0005955762}
+--- !u!114 &1189564174614442584
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8177422072093763903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ba01e2526d2dcd4280817293dbad694, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Item
+  itemName: Battery
+  quantity: 1
+  sprite: {fileID: -622750340, guid: 86830acddd84a5046aaf0cc0cd8680e7, type: 3}
+  itemDescription: A fully charged battery. Restores the flashlight to 100%
+  pickupSound: {fileID: 8300000, guid: 394405de0fac4e14782b0423acf95e3a, type: 3}

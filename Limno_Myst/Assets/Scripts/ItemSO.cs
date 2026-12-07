@@ -45,6 +45,16 @@ public class ItemSO : ScriptableObject
            player.ChangeSpeed(amountToChangeStat, duration);
            player.ChangeStamina(amountToChangeStat, duration);
         }
+
+        // For if battery is selected
+        if (statToChange == StatToChange.battery)
+        {
+            FlashlightToggle flashlight = FindFirstObjectByType<FlashlightToggle>();
+            if (flashlight != null)
+            {
+                flashlight.AddBattery(amountToChangeStat);
+            }
+        }
     }
 
     public enum StatToChange
@@ -52,6 +62,7 @@ public class ItemSO : ScriptableObject
         none, // No changes
         stamina, // More/less stamina for a limited time
         speed, // More/less speed at the same cost of stamina if walking normally
-        both // More/less stamina and speed for a limited time
+        both, // More/less stamina and speed for a limited time
+        battery // Recharges the flashlight
     };
 }
