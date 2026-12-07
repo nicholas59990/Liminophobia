@@ -31,6 +31,13 @@ public class InventoryManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+
+        // Do nothing while the pause menu is open
+        if (PauseMenu.IsPaused)
+        {
+            return;
+        }
+
         if (Input.GetButtonDown("Inventory") && menuAct)
         {
             Time.timeScale = 1;
