@@ -118,6 +118,22 @@ public class InventoryManager : MonoBehaviour
         return quantity; // inventory is full
     }
 
+    // Removes every copy of an item from the inventory & hotbar
+    public void RemoveItem(string itemName)
+    {
+        // Clear it from the hotbar first
+        ClearHotbarItem(itemName);
+
+        // Then clear it from the main inventory slots
+        for (int i = 0; i < itemSlot.Length; i++)
+        {
+            if (itemSlot[i].itemName == itemName)
+            {
+                itemSlot[i].EmptySlot();
+            }
+        }
+    }
+
     public void DeselectAllSlots()
     {
         for (int i = 0; i < itemSlot.Length; i++)

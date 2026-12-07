@@ -10,6 +10,9 @@ public class Door : MonoBehaviour, IInteractable
     // The item name the door needs
     [SerializeField] private string keyNeeded = "Key";
 
+    // Tick this to remove the key from the inventory when the final door opens
+    [SerializeField] private bool consumesKey = false;
+
     [Header("Objectives")]
     // Tick this if opening the door finishes the current objective
     [SerializeField] private bool completesObjective = false;
@@ -91,9 +94,18 @@ public class Door : MonoBehaviour, IInteractable
             return;
         }
 
+        // Remember if the door was locked before we unlock it
+        bool wasLocked = isLocked;
+
         // Open the door
         isOpen = true;
         isLocked = false;
+
+        // Use up the key if this door is set to
+        if (wasLocked && consumesKey)
+        {
+            inventoryManager.RemoveItem(keyNeeded);
+        }
 
         if (openSound != null)
         {

@@ -26504,6 +26504,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Door
   isLocked: 1
   keyNeeded: Key
+  consumesKey: 0
   completesObjective: 1
   nextObjective: Escape to Level 1
   hinge: {fileID: 1838944728}
@@ -31251,6 +31252,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Door
   isLocked: 1
   keyNeeded: Key
+  consumesKey: 1
   completesObjective: 1
   nextObjective: Explore
   hinge: {fileID: 589128993}
