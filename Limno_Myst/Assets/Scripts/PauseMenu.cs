@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement; // needed for SceneManager
 
 public class PauseMenu : MonoBehaviour
 {
@@ -54,8 +55,21 @@ public class PauseMenu : MonoBehaviour
     // Public so the Quit button can call it
     public void Quit()
     {
-        Debug.Log("Quit Game");
-        Application.Quit();
+       // Unfreeze the game and reset the pause state
+       Time.timeScale = 1f;
+       IsPaused = false;
+
+       // Show the cursor for the menu
+       Cursor.lockState = CursorLockMode.None;
+       Cursor.visible = true;
+
+       // Destroy everything that survived scene changes
+       foreach (DontDestroy obj in FindObjectsByType<DontDestroy>(FindObjectsSortMode.None))
+        {
+            Destroy(obj.gameObject);
+        }
+
+        SceneManager.LoadScene("StartMenu");
     }
 
     // Public so the Controls button can call it
