@@ -14,7 +14,15 @@ public class GenManager : MonoBehaviour
     [SerializeField] private GameObject BarrierPrefab; // The prefab for a barrier, used to block off areas of the grid
     [SerializeField] private GameObject SpawnRoomPrefab, ExitRoomPrefab; // The prefabs for the spawn and exit rooms, used to place them in the grid
     // [SerializeField] private GameObject PlayerObject;
+
+    [SerializeField] private GameObject nebulaPrefab; // The prefab for Nebula
+    [SerializeField] private GameObject rocketPrefab; // The prefab for the lost toy rockets
+    [SerializeField] private GameObject glovesPrefab; // The prefab for the protective gloves
+    private List<GameObject> spawnedRockets = new List<GameObject>(); // Stores the five rockets so they can be revealed when Nebula's quest starts
+    private GameObject spawnedGloves; // Stores the gloves so they can be revealed after five rockets are returned to Nebula
+    private GameObject exitRoom; // Keeps track of the generated exit room
     private GameObject spawnRoom;
+    private List<Vector3> generatedRoomPositions = new List<Vector3>(); // Stores only actual room positions, not lights
     public List<GameObject> GeneratedRooms; // A list to keep track of all the rooms that have been generated in the grid
 
     [Header("Map Generation Settings")]
@@ -29,6 +37,7 @@ public class GenManager : MonoBehaviour
     private IEnumerator Start()
     {
         GenerateWorld();
+        SpawnQuestObjects(); // Spawns Nebula & the five lost toys in random rooms
 
         // Wait one frame so DontDestroy can remove any duplicate player first
         yield return null;
@@ -58,6 +67,7 @@ public class GenManager : MonoBehaviour
                 {
                     case GenState.GeneratingRoom:
                         GeneratedRooms.Add(Instantiate(RoomPrefabs[Random.Range(0, RoomPrefabs.Count)], currentPosition, Quaternion.identity, WorldGrid)); //Instantiates the room prefab at the current position and sets its parent to the WorldGrid
+                        generatedRoomPositions.Add(currentPosition);
                         break;
                     case GenState.GeneratingLight:
                         int lightChance = Random.Range(-1, mapBrightness); //Generates a random number between 0 and 100 to determine if a light should be spawned
@@ -86,7 +96,7 @@ public class GenManager : MonoBehaviour
                     break;
                 case GenState.GeneratingExitRoom:
                     int exitRoomReplace = Random.Range(0, GeneratedRooms.Count); //Generates a random number between 0 and the number of generated rooms to determine which room to replace with the exit room
-                    GameObject exitRoom = Instantiate(ExitRoomPrefab, GeneratedRooms[exitRoomReplace].transform.position, Quaternion.identity, WorldGrid); //Instantiates the exit room prefab at the position of the room to be replaced
+                    exitRoom = Instantiate(ExitRoomPrefab, GeneratedRooms[exitRoomReplace].transform.position, Quaternion.identity, WorldGrid); //Instantiates the exit room prefab at the position of the room to be replaced
                     Destroy(GeneratedRooms[exitRoomReplace]); //Removes the room that is being replaced
                     GeneratedRooms[exitRoomReplace] = exitRoom; //Replaces the old room with the new exit room
                     break;
@@ -128,5 +138,72 @@ public class GenManager : MonoBehaviour
         currentPositionZ = 0;
         positionTracker = 0;
         currentPosition = Vector3.zero;
+    }
+
+    private void SpawnQuestObjects()
+    {
+        // Creates a separate list of available room positions
+        List<Vector3> availableRooms = new List<Vector3>(generatedRoomPositions);
+
+        // Removes the spawn & exit room positions
+        availableRooms.Remove(spawnRoom.transform.position);
+        availableRooms.Remove(exitRoom.transform.position);
+
+        // Checks that there are enough rooms for Nebula & the five toys
+        if (availableRooms.Count < 7)
+        {
+            Debug.Log("Not enough available rooms to spawn quest objects");
+            return;
+        }
+
+        // Selects a random room for Nebula
+        int ranInd = Random.Range(0, availableRooms.Count);
+        Vector3 catPosition = availableRooms[ranInd];
+        availableRooms.RemoveAt(ranInd);
+
+        // Spawns Nebula
+        Instantiate(nebulaPrefab, catPosition + new Vector3(1.5f, 0.5f, 1.5f), Quaternion.identity, WorldGrid);
+
+        // Spawn five rockets (Each in a random room)
+        for (int i = 0; i < 5; i++)
+        {
+            // Selects a random room from the remaining positions
+            ranInd = Random.Range(0, availableRooms.Count);
+            Vector3 toyPosition = availableRooms[ranInd];
+
+            // Removes the selected position so it can not be used again
+            availableRooms.RemoveAt(ranInd);
+
+            // Spawns the rocket but keeps it hidden until the quest starts
+            GameObject rocket = Instantiate(rocketPrefab, toyPosition + new Vector3(1.5f, 0.65f, 1.5f), Quaternion.identity, WorldGrid);
+            rocket.SetActive(false);
+            spawnedRockets.Add(rocket);
+        }
+
+        // Selects a random room for gloves
+        ranInd = Random.Range(0, availableRooms.Count);
+        Vector3 glovesPosition = availableRooms[ranInd];
+
+        // Spawns the gloves but keeps them hidden until the rockets are returned
+        spawnedGloves = Instantiate(glovesPrefab, glovesPosition + new Vector3(1.5f, 0.65f, 1.5f), Quaternion.identity, WorldGrid);
+        spawnedGloves.SetActive(false);
+    }
+
+    // Makes all five rockets visible when Nebula's quest begins
+    public void RevealRockets()
+    {
+        foreach (GameObject rocket in spawnedRockets)
+        {
+            rocket.SetActive(true);
+        }
+    }
+
+    // Makes the gloves visible after the player returns the five rockets
+    public void RevealGloves()
+    {
+        if (spawnedGloves != null)
+        {
+            spawnedGloves.SetActive(true);
+        }
     }
 }

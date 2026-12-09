@@ -31,6 +31,13 @@ public class InventoryManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+
+        // Do nothing while the pause menu is open
+        if (PauseMenu.IsPaused)
+        {
+            return;
+        }
+
         if (Input.GetButtonDown("Inventory") && menuAct)
         {
             Time.timeScale = 1;
@@ -116,6 +123,22 @@ public class InventoryManager : MonoBehaviour
             }
         }
         return quantity; // inventory is full
+    }
+
+    // Removes every copy of an item from the inventory & hotbar
+    public void RemoveItem(string itemName)
+    {
+        // Clear it from the hotbar first
+        ClearHotbarItem(itemName);
+
+        // Then clear it from the main inventory slots
+        for (int i = 0; i < itemSlot.Length; i++)
+        {
+            if (itemSlot[i].itemName == itemName)
+            {
+                itemSlot[i].EmptySlot();
+            }
+        }
     }
 
     public void DeselectAllSlots()
@@ -312,5 +335,19 @@ public class InventoryManager : MonoBehaviour
                 }
             }
         }
+    }
+
+    // Adds up how many of an item are in the inventory
+    public int CountItem(string itemName)
+    {
+        int total = 0;
+        for (int i = 0; i < itemSlot.Length; i++)
+        {
+            if (itemSlot[i].itemName == itemName)
+            {
+                total += itemSlot[i].quantity;
+            }
+        }
+        return total; 
     }
 }
