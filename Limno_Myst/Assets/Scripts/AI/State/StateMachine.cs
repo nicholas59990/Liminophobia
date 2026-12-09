@@ -1,11 +1,12 @@
-using System.Collections;
+using System;
 using System.Collections.Generic;
-using UnityEngine;
 
 public class StateMachine
 {
     private Dictionary<StateTypes, IState> states = new Dictionary<StateTypes, IState>();
     private IState currentState;
+    public event Action<StateTypes> StateChanged;
+
     public StateTypes GetCurrentStateType()
     {
         return currentState.Type;
@@ -19,9 +20,21 @@ public class StateMachine
     }
     public void TransitionToState(StateTypes type)
     {
+        IState nextState;
+        if (!states.TryGetValue(type, out nextState))
+        {
+            throw new InvalidOperationException("No state has been registered for " + type + ".");
+        }
+
+        if (currentState != null && currentState.Type == type)
+        {
+            return;
+        }
+
         currentState?.Exit();
-        currentState = states[type];
+        currentState = nextState;
         currentState.Enter();
+        StateChanged?.Invoke(type);
     }
     public void Update()
     {
