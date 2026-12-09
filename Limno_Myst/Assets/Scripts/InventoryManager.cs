@@ -336,4 +336,18 @@ public class InventoryManager : MonoBehaviour
             }
         }
     }
+
+    // Adds up how many of an item are in the inventory
+    public int CountItem(string itemName)
+    {
+        int total = 0;
+        for (int i = 0; i < itemSlot.Length; i++)
+        {
+            if (itemSlot[i].itemName == itemName)
+            {
+                total += itemSlot[i].quantity;
+            }
+        }
+        return total; 
+    }
 }

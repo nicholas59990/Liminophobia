@@ -11,6 +11,9 @@ public class DialogueManager : MonoBehaviour
     // Other scripts (like PlayerMovement) check this to freeze the player
     public static bool IsPlaying { get; private set; }
 
+    // The choice selected in the current dialogue (-1 means no choice)
+    public int LastChoiceIndex {get; private set; } = -1;
+
     [SerializeField] private GameObject dialoguePanel;
     [SerializeField] private TextMeshProUGUI dialogueText;
     [SerializeField] private Button[] choiceButtons;
@@ -49,7 +52,8 @@ public class DialogueManager : MonoBehaviour
     {
         if (IsPlaying) return;
 
-        story = new Story(inkJSON.text);
+        story = new Story(inkJSON.text);               
+        LastChoiceIndex = -1;
         IsPlaying = true;
         startFrame = Time.frameCount;
         dialoguePanel.SetActive(true);
@@ -186,6 +190,7 @@ public class DialogueManager : MonoBehaviour
 
     private void MakeChoice(int index)
     {
+        LastChoiceIndex = index;
         story.ChooseChoiceIndex(index);
         ContinueStory();
     }

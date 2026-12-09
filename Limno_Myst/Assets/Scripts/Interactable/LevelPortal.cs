@@ -10,10 +10,19 @@ public class LevelPortal : MonoBehaviour
     // Stops it from firing twice if player touches it again
     private bool loading;
 
+    // Portal stays locked until the player has the Key
+    private bool isUnlocked;
+
+    // Allows ExitPortal to unlock this portal
+    public void UnlockPortal()
+    {
+        isUnlocked = true;
+    }
+
     private void OnTriggerEnter(Collider other)
     {
-        // Only react to the player
-        if (loading || !other.CompareTag("Player"))
+        // Only react to the player when the portal is unlocked
+        if (loading || !isUnlocked || !other.CompareTag("Player"))
         {
             return;
         }
