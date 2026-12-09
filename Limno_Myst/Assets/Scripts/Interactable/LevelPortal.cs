@@ -13,6 +13,9 @@ public class LevelPortal : MonoBehaviour
     // Portal stays locked until the player has the Key
     private bool isUnlocked;
 
+    // Whether the portal requires unlocking first
+    [SerializeField] private bool requiresUnlock = false;
+
     // Allows ExitPortal to unlock this portal
     public void UnlockPortal()
     {
@@ -21,8 +24,8 @@ public class LevelPortal : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        // Only react to the player when the portal is unlocked
-        if (loading || !isUnlocked || !other.CompareTag("Player"))
+        // Only react to the player when unlocking requirements are met
+        if (loading || (requiresUnlock && !isUnlocked) || !other.CompareTag("Player"))
         {
             return;
         }

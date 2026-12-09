@@ -16,5 +16,5 @@ MonoBehaviour:
   statToChange: 4
   amountToChangeStat: 100
   duration: 0
-  dropPrefab: {fileID: 8177422072093763903, guid: d5feef1a6bdd2f64880d8a16252b1c74, type: 3}
+  dropPrefab: {fileID: 9220616588574056823, guid: d5feef1a6bdd2f64880d8a16252b1c74, type: 3}
   consumable: 1

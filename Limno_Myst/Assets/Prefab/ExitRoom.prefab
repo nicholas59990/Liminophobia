@@ -591,6 +591,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelPortal
   nextScene: Level 2
+  requiresUnlock: 1
 --- !u!114 &8376951928000893042
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -605,7 +606,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ExitPortal
   keyNeeded: Key
   lockedDialogue: {fileID: 4900000, guid: e4bdda39c59ed9e4891a87ac8ec51403, type: 3}
-  unlockedDialogue: {fileID: 0}
 --- !u!1 &8881552939917531238
 GameObject:
   m_ObjectHideFlags: 0

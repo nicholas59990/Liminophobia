@@ -442,10 +442,121 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7642002849294355586}
     m_Modifications:
+    - target: {fileID: 630161681789313163, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 300
+      objectReference: {fileID: 0}
+    - target: {fileID: 630161681789313163, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 630161681789313163, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -220
+      objectReference: {fileID: 0}
+    - target: {fileID: 2060801490830836265, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: m_Color.b
+      value: 0.45882353
+      objectReference: {fileID: 0}
+    - target: {fileID: 2060801490830836265, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: m_Color.g
+      value: 0.9254902
+      objectReference: {fileID: 0}
     - target: {fileID: 2605738695972271629, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
       propertyPath: playerInteract
       value: 
       objectReference: {fileID: 5566748475079015666}
+    - target: {fileID: 3195774648890368714, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: m_Color.b
+      value: 0.45882353
+      objectReference: {fileID: 0}
+    - target: {fileID: 3195774648890368714, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: m_Color.g
+      value: 0.9254902
+      objectReference: {fileID: 0}
+    - target: {fileID: 3438806160100769782, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: m_Name
+      value: Controls
+      objectReference: {fileID: 0}
+    - target: {fileID: 3892375728746937573, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: m_Color.b
+      value: 0.4584905
+      objectReference: {fileID: 0}
+    - target: {fileID: 3892375728746937573, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: m_Color.g
+      value: 0.9254902
+      objectReference: {fileID: 0}
+    - target: {fileID: 4209514997284827345, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: m_text
+      value: 'E .......... Interact/Talk/Hide
+
+        Left Click .......... Flashlight
+        on/off
+
+        I .......... Inventory
+
+        1-5 .......... Use hotbar
+        item
+
+        Esc .......... Pause
+
+        Shift .......... Run
+
+
+        In
+        the inventory:
+
+        Click an item to select it, click again to use it
+
+        Click
+        a hotbar slot to assigne the selected item
+
+        Right click to drop item'
+      objectReference: {fileID: 0}
+    - target: {fileID: 4209514997284827345, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: m_fontSize
+      value: 28
+      objectReference: {fileID: 0}
+    - target: {fileID: 4209514997284827345, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: m_fontStyle
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4209514997284827345, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 28
+      objectReference: {fileID: 0}
+    - target: {fileID: 5028928728193083580, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: m_Color.b
+      value: 0.45882353
+      objectReference: {fileID: 0}
+    - target: {fileID: 5028928728193083580, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: m_Color.g
+      value: 0.9254902
+      objectReference: {fileID: 0}
+    - target: {fileID: 5660513650376215238, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: m_fontColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5660513650376215238, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: m_fontColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5660513650376215238, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: m_fontColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6258848488693523117, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: m_fontStyle
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6332443054066758166, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: m_text
+      value: Controls
+      objectReference: {fileID: 0}
+    - target: {fileID: 6332443054066758166, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: m_fontStyle
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7373783142378649238, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -526,9 +637,49 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7740726888996087795, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: m_Color.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7740726888996087795, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: m_Color.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7740726888996087795, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: m_Color.r
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8034953065361802113, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 1100
+      objectReference: {fileID: 0}
+    - target: {fileID: 8034953065361802113, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 450
+      objectReference: {fileID: 0}
     - target: {fileID: 8432177701214400807, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
       propertyPath: m_Name
       value: Canvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 8625854853400845620, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: m_Spacing
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8625854853400845620, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: m_Padding.m_Bottom
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 8960044711972361642, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: m_Color.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8960044711972361642, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: m_Color.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8960044711972361642, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: m_Color.r
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -644,11 +795,31 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 5ef0ce8539f99144c92462f5066a4b53, type: 2}
     - target: {fileID: 108490535558035930, guid: ae07f5a7e50d802419d96b04791e8cc0, type: 3}
       propertyPath: m_Range
-      value: 12
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 108490535558035930, guid: ae07f5a7e50d802419d96b04791e8cc0, type: 3}
       propertyPath: m_Intensity
-      value: 3
+      value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 108490535558035930, guid: ae07f5a7e50d802419d96b04791e8cc0, type: 3}
+      propertyPath: m_SpotAngle
+      value: 78.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 108490535558035930, guid: ae07f5a7e50d802419d96b04791e8cc0, type: 3}
+      propertyPath: m_InnerSpotAngle
+      value: 51.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 108490535558035930, guid: ae07f5a7e50d802419d96b04791e8cc0, type: 3}
+      propertyPath: m_BounceIntensity
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 108490535558035930, guid: ae07f5a7e50d802419d96b04791e8cc0, type: 3}
+      propertyPath: m_ColorTemperature
+      value: 5124
+      objectReference: {fileID: 0}
+    - target: {fileID: 108490535558035930, guid: ae07f5a7e50d802419d96b04791e8cc0, type: 3}
+      propertyPath: m_UseColorTemperature
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
