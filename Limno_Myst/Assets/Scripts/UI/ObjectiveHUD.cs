@@ -19,6 +19,14 @@ public class ObjectiveHUD : MonoBehaviour
 
     private void Awake()
     {
+
+        // Prevent duplicates
+        if (Instance != null && Instance != this)
+        {
+            Destroy(this);
+            return;
+        }
+
         Instance = this;
         UpdateScreen();
     }

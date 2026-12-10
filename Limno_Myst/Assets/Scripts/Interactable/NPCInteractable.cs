@@ -38,6 +38,9 @@ public class NPCInteractable : MonoBehaviour, IInteractable
     // The Key pickup prefab
     [SerializeField] private GameObject rewardPref;
 
+    // Sound played after successfully petting Nebula
+    [SerializeField] private AudioClip petSound;
+
     // Where the quest is at
     private enum Stage { Intro, FindToys, FindGloves, Done }
     private Stage stage = Stage.Intro;
@@ -123,6 +126,9 @@ public class NPCInteractable : MonoBehaviour, IInteractable
 
                         // Reveals the gloves after Kitty receives the rockets
                         genManager.RevealGloves();
+
+                        // Handle the player's Yes or No choice
+                        HandlePetChoice();
                     }));
                 }
                 else
@@ -148,6 +154,7 @@ public class NPCInteractable : MonoBehaviour, IInteractable
         // Yes was selected (0)
         if (DialogueManager.Instance.LastChoiceIndex == 0)
         {
+            // Check if the player has gloves
             if (inventoryManager.HasItem(glovesName))
             {
                 StartCoroutine(Talk(petSuccessJSON, GiveReward));
@@ -182,6 +189,19 @@ public class NPCInteractable : MonoBehaviour, IInteractable
     private void GiveReward()
     {
 
+        // // Double check player still has gloves
+        // if (!inventoryManager.HasItem(glovesName))
+        // {
+        //     KillPlayer();
+        //     return;
+        // }
+
+        // Play the petting sound
+        if(petSound != null)
+        {
+            AudioSource.PlayClipAtPoint(petSound, transform.position);
+        }
+
         // Removes the gloves after successfully petting Nebula
         inventoryManager.RemoveItem(glovesName);
 
@@ -208,7 +228,12 @@ public class NPCInteractable : MonoBehaviour, IInteractable
 
     private void KillPlayer()
     {
-        // Debug.Log("Player petted without gloves");
-        // TODO: Call the player death system here
+        Debug.Log("Player petted without gloves");
+
+        // Respawn the player at the spawn room
+        if (genManager != null)
+        {
+            genManager.RespawnPlayer();
+        }
     }
 }

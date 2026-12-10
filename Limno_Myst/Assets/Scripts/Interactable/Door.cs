@@ -44,6 +44,9 @@ public class Door : MonoBehaviour, IInteractable
     private bool isOpen;
     private InventoryManager inventoryManager;
 
+    // The portal that gets unlocked when this door opens
+    [SerializeField] private LevelPortal levelPortal;
+
     private Quaternion closedRotation;
     private Quaternion openRotation;
 
@@ -100,6 +103,12 @@ public class Door : MonoBehaviour, IInteractable
         // Open the door
         isOpen = true;
         isLocked = false;
+
+        // Unlock the portal after opening the door
+        if (levelPortal != null)
+        {
+            levelPortal.UnlockPortal();
+        }
 
         // Use up the key if this door is set to
         if (wasLocked && consumesKey)

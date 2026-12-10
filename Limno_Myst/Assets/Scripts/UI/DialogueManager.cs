@@ -36,6 +36,14 @@ public class DialogueManager : MonoBehaviour
 
     private void Awake()
     {
+
+        // Prevent duplicates
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         Instance = this;
         IsPlaying = false;
         dialoguePanel.SetActive(false);
@@ -217,7 +225,6 @@ public class DialogueManager : MonoBehaviour
         // Read the objective the story set
         object objectiveValue = story.variablesState["objective"];
         string newObjective = objectiveValue != null ? objectiveValue.ToString() : "";
-
         // Only show it if there is one
         if (newObjective != "" && ObjectiveHUD.Instance != null)
         {

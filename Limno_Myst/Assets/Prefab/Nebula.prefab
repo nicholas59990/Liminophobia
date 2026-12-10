@@ -1259,6 +1259,7 @@ MonoBehaviour:
   toysNeeded: 5
   glovesName: Gloves
   rewardPref: {fileID: 6969085286000376664, guid: 94343c016fc0e384e8fb264ac99f22ba, type: 3}
+  petSound: {fileID: 8300000, guid: a9b7e8e26f6783445a3cfcc8df5da3d4, type: 3}
 --- !u!1 &7244866557908582219
 GameObject:
   m_ObjectHideFlags: 0

@@ -7,4 +7,5 @@
     -> END
 
 * [No] That's okay. I'll wait.
+    ~ objective = "Find the gloves"
     -> END
