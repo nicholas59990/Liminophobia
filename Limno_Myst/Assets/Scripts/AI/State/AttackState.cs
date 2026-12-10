@@ -17,12 +17,11 @@ public class AttackState : IState
     {
         enemyAIController.StopMoving();
         coolDownTimer = 0f;
-        enemyAIController.AnimationController.TryHitPlayer();
     }
 
     public void Execute()
     {
-        if (!enemyAIController.CanSeeTarget())
+        if (!enemyAIController.CanDetectTarget())
         {
             enemyAIController.TransitionToState(StateTypes.Patrol);
             return;
@@ -56,6 +55,5 @@ public class AttackState : IState
     private void PerformAttack()
     {
         enemyAIController.AnimationController.PlayAttack();
-        enemyAIController.AnimationController.TryHitPlayer();
     }
 }

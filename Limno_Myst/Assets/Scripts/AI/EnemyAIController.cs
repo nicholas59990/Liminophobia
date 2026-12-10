@@ -7,8 +7,8 @@ public class EnemyAIController : AIController
     [SerializeField] private Transform player;
     [SerializeField] private float attackRange = 2f;
     [SerializeField] private Transform[] patrolPoints;
-    [SerializeField, Min(1f)] private float patrolRadius = 8f;
-    [SerializeField, Min(1)] private int patrolSampleAttempts = 8;
+    [SerializeField, Min(1f)] private float patrolRadius = 8f; // Radius within which to sample random patrol points if no patrol points are defined
+    [SerializeField, Min(1)] private int patrolSampleAttempts = 8; // Number of attempts to find a valid patrol point if no patrol points are defined
 
     public Transform Player => player;
     public float AttackRange => attackRange;
@@ -50,7 +50,7 @@ public class EnemyAIController : AIController
         StateMachine.TransitionToState(StateTypes.Idle);
     }
 
-    public bool CanSeeTarget()
+    public bool CanDetectTarget()
     {
         if (player == null || (playerMovement != null && playerMovement.IsHidden))
         {

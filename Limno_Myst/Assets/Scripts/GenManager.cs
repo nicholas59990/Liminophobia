@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.AI;
+using Unity.AI.Navigation;
 using System.Collections.Generic;
 using System.Collections;
 
@@ -18,6 +20,15 @@ public class GenManager : MonoBehaviour
     [SerializeField] private GameObject nebulaPrefab; // The prefab for Nebula
     [SerializeField] private GameObject rocketPrefab; // The prefab for the lost toy rockets
     [SerializeField] private GameObject glovesPrefab; // The prefab for the protective gloves
+    [SerializeField] private GameObject enemyModel;
+    [SerializeField] private RuntimeAnimatorController enemyAnimatorController;
+    [SerializeField] private AudioClip enemyIdleSound;
+    [SerializeField] private AudioClip enemyChaseSound;
+    [SerializeField, Min(1f)] private float enemyIdleSoundMinInterval = 12f;
+    [SerializeField, Min(1f)] private float enemyIdleSoundMaxInterval = 24f;
+    [SerializeField, Min(1)] private int enemySpawnCount = 1;
+    [SerializeField, Min(0f)] private float enemyMinSpawnDistance = 25f;
+    [SerializeField, Min(0.01f)] private float enemyScale = 2f;
     private List<GameObject> spawnedRockets = new List<GameObject>(); // Stores the five rockets so they can be revealed when Nebula's quest starts
     private GameObject spawnedGloves; // Stores the gloves so they can be revealed after five rockets are returned to Nebula
     private GameObject exitRoom; // Keeps track of the generated exit room
@@ -38,11 +49,11 @@ public class GenManager : MonoBehaviour
     {
         GenerateWorld();
         SpawnQuestObjects(); // Spawns Nebula & the five lost toys in random rooms
-
+        BuildRuntimeNavMesh();
         // Wait one frame so DontDestroy can remove any duplicate player first
         yield return null;
-
         SpawnPlayer();
+        SpawnHostile();
     }
 
     public void GenerateWorld()
@@ -123,11 +134,150 @@ public class GenManager : MonoBehaviour
 
     private void SpawnPlayer()
     {
+        RespawnPlayer();
+    }
+
+    public void RespawnPlayer()
+    {
+        if (spawnRoom == null)
+        {
+            Debug.LogError("Cannot respawn the player because the generated spawn room is missing.", this);
+            return;
+        }
+
         // Find the player that is actually alive (the one carried over from the previous scene)
         GameObject player = GameObject.FindWithTag("Player");
-        player.SetActive(false); //Deactivates the player object
-        player.transform.position = new Vector3(spawnRoom.transform.position.x, spawnRoom.transform.position.y + 1.5f, spawnRoom.transform.position.z); //Moves the player object to the position of the spawn room and raises it by 1.5 unit on the Y axis
-        player.SetActive(true); //Activates the player object
+        if (player == null)
+        {
+            Debug.LogError("Cannot respawn the player because no active object has the Player tag.", this);
+            return;
+        }
+
+        Rigidbody body = player.GetComponent<Rigidbody>();
+        if (body != null && !body.isKinematic)
+        {
+            body.linearVelocity = Vector3.zero;
+            body.angularVelocity = Vector3.zero;
+        }
+
+        player.SetActive(false);
+        Vector3 spawnPosition = spawnRoom.transform.position + Vector3.up * 1.5f;
+        player.transform.SetPositionAndRotation(spawnPosition, spawnRoom.transform.rotation);
+        player.SetActive(true);
+    }
+
+    private void BuildRuntimeNavMesh()
+    {
+        if (WorldGrid == null)
+        {
+            Debug.LogError("Cannot build the runtime NavMesh because WorldGrid is not assigned.", this);
+            return;
+        }
+
+        NavMeshSurface surface = WorldGrid.GetComponent<NavMeshSurface>();
+        if (surface == null)
+        {
+            surface = WorldGrid.gameObject.AddComponent<NavMeshSurface>();
+        }
+
+        surface.collectObjects = CollectObjects.Children;
+        surface.useGeometry = NavMeshCollectGeometry.PhysicsColliders;
+        surface.BuildNavMesh();
+    }
+
+    private void SpawnHostile()
+    {
+        if (enemyModel == null || enemyAnimatorController == null)
+        {
+            Debug.LogError("Assign the Bonewalker model and its Animator Controller on GenManager.", this);
+            return;
+        }
+
+        GameObject player = GameObject.FindWithTag("Player");
+        if (player == null)
+        {
+            Debug.LogError("Cannot spawn Bonewalkers because no active object has the Player tag.", this);
+            return;
+        }
+
+        List<Vector3> availableRooms = new List<Vector3>(generatedRoomPositions);
+        availableRooms.Remove(spawnRoom.transform.position);
+        availableRooms.Remove(exitRoom.transform.position);
+
+        for (int i = 0; i < enemySpawnCount; i++)
+        {
+            bool spawned = false;
+            while (availableRooms.Count > 0)
+            {
+                int roomIndex = Random.Range(0, availableRooms.Count);
+                Vector3 roomPosition = availableRooms[roomIndex];
+                availableRooms.RemoveAt(roomIndex);
+
+                NavMeshHit navMeshHit;
+                Vector3 samplePosition = roomPosition + Vector3.up * 2f;
+                if (!NavMesh.SamplePosition(samplePosition, out navMeshHit, 4f, NavMesh.AllAreas))
+                {
+                    continue;
+                }
+
+                if ((navMeshHit.position - player.transform.position).sqrMagnitude <
+                    enemyMinSpawnDistance * enemyMinSpawnDistance)
+                {
+                    continue;
+                }
+
+                CreateEnemy(navMeshHit.position);
+                spawned = true;
+                break;
+            }
+
+            if (!spawned)
+            {
+                Debug.LogWarning("No valid distant room remained for an Enemy spawn.", this);
+                return;
+            }
+        }
+    }
+
+    private void CreateEnemy(Vector3 position)
+    {
+        GameObject enemy = Instantiate(enemyModel, position, Quaternion.identity, WorldGrid);
+        enemy.transform.localScale = Vector3.one * enemyScale;
+
+        NavMeshAgent agent = enemy.GetComponent<NavMeshAgent>();
+        if (agent == null)
+        {
+            agent = enemy.AddComponent<NavMeshAgent>();
+        }
+        agent.speed = 3.5f;
+        agent.radius = 0.4f;
+        agent.height = 2f;
+        agent.stoppingDistance = 1f;
+
+        Animator animator = enemy.GetComponentInChildren<Animator>();
+        if (animator == null)
+        {
+            animator = enemy.AddComponent<Animator>();
+        }
+        animator.runtimeAnimatorController = enemyAnimatorController;
+
+        EnemyAIAnimationController animationController = enemy.GetComponent<EnemyAIAnimationController>();
+        if (animationController == null)
+        {
+            animationController = enemy.AddComponent<EnemyAIAnimationController>();
+        }
+        animationController.ConfigureStateSounds(
+            enemyIdleSound,
+            enemyChaseSound,
+            enemyIdleSoundMinInterval,
+            enemyIdleSoundMaxInterval);
+
+        if (enemy.GetComponent<EnemyAIController>() == null)
+        {
+            enemy.AddComponent<EnemyAIController>();
+        }
+
+        Debug.Log("Spawned Bonewalker at " + enemy.transform.position, enemy);
     }
 
     public void NextState()
@@ -162,7 +312,8 @@ public class GenManager : MonoBehaviour
         availableRooms.RemoveAt(ranInd);
 
         // Spawns Nebula
-        Instantiate(nebulaPrefab, catPosition + new Vector3(1.5f, 0.5f, 1.5f), Quaternion.identity, WorldGrid);
+        GameObject nebula = Instantiate(nebulaPrefab, catPosition + new Vector3(1.5f, 0.5f, 1.5f), Quaternion.identity, WorldGrid);
+        Debug.Log("Spawned Nebula at " + nebula.transform.position, nebula);
 
         // Spawn five rockets (Each in a random room)
         for (int i = 0; i < 5; i++)

@@ -307,6 +307,15 @@ MonoBehaviour:
   nebulaPrefab: {fileID: 7107457537483939411, guid: 3f5a3f090fc594148a1dd963dba55168, type: 3}
   rocketPrefab: {fileID: 1705312310137871940, guid: 3b5ee2229aa967044afc7467748c3120, type: 3}
   glovesPrefab: {fileID: 1482242407212323299, guid: f8c0debc4b18dba4ab09c92c8105ea15, type: 3}
+  enemyModel: {fileID: 919132149155446097, guid: 3064810ce5ab16f4699920aeaea9abca, type: 3}
+  enemyAnimatorController: {fileID: 9100000, guid: 6f27627489988904389e3c15a8b4a8b8, type: 2}
+  enemyIdleSound: {fileID: 8300000, guid: e5da1b5cd1ac15c48b4218a22ef152df, type: 3}
+  enemyChaseSound: {fileID: 8300000, guid: b7c1adc715086e24f856831971720e05, type: 3}
+  enemyIdleSoundMinInterval: 12
+  enemyIdleSoundMaxInterval: 24
+  enemySpawnCount: 1
+  enemyMinSpawnDistance: 25
+  enemyScale: 2
   GeneratedRooms: []
   mapEmptiness: 16
   mapBrightness: 16

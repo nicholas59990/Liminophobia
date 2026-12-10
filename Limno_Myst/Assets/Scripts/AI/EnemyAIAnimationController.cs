@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class EnemyAIAnimationController : BaseAIAnimationController
 {
@@ -8,16 +7,106 @@ public class EnemyAIAnimationController : BaseAIAnimationController
     [SerializeField] private string chaseAnimationState = "Base Layer.BoneWalker_Rig|Run";
     [SerializeField] private string attackAnimationState = "Base Layer.BoneWalker_Rig|Attack";
     [SerializeField] private string fallbackAnimationState = "Base Layer.Idle";
-    private EnemyAIController enemyAIController;
+    [SerializeField, Min(0f)] private float attackHitDelay = 0.2f;
+    private AudioSource stateSoundSource;
+    private AudioClip idleSound;
+    private AudioClip chaseSound;
+    private StateTypes currentAIState;
+    private bool hasAIState;
+    private bool canPlayIdleSound;
+    private bool canPlayChaseSound;
+    private float idleSoundMinInterval;
+    private float idleSoundMaxInterval;
+    private float nextIdleSoundTime;
+    private float chaseSoundMinInterval;
+    private float chaseSoundMaxInterval;
+    private float nextChaseSoundTime;
 
-    protected override void Awake()
+    private void Update()
     {
-        base.Awake();
-        enemyAIController = GetComponentInParent<EnemyAIController>();
+        if (stateSoundSource == null || stateSoundSource.isPlaying)
+        {
+            return;
+        }
+
+        if (canPlayChaseSound && chaseSound != null && Time.time >= nextChaseSoundTime)
+        {
+            PlayStateSound(chaseSound, chaseSoundMinInterval, chaseSoundMaxInterval, ref nextChaseSoundTime);
+        }
+        else if (canPlayIdleSound && idleSound != null && Time.time >= nextIdleSoundTime)
+        {
+            PlayStateSound(idleSound, idleSoundMinInterval, idleSoundMaxInterval, ref nextIdleSoundTime);
+        }
+    }
+
+    public void ConfigureStateSounds(
+        AudioClip idleClip,
+        AudioClip chaseClip,
+        float minInterval,
+        float maxInterval)
+    {
+        idleSound = idleClip;
+        chaseSound = chaseClip;
+        idleSoundMinInterval = Mathf.Max(1f, minInterval);
+        idleSoundMaxInterval = Mathf.Max(idleSoundMinInterval, maxInterval);
+        chaseSoundMinInterval = idleSoundMinInterval;
+        chaseSoundMaxInterval = idleSoundMaxInterval;
+
+        if (idleSound == null && chaseSound == null)
+        {
+            return;
+        }
+
+        stateSoundSource = GetComponent<AudioSource>();
+        if (stateSoundSource == null)
+        {
+            stateSoundSource = gameObject.AddComponent<AudioSource>();
+        }
+
+        stateSoundSource.playOnAwake = false;
+        stateSoundSource.loop = false;
+        stateSoundSource.spatialBlend = 1f;
+        stateSoundSource.dopplerLevel = 0f;
+        stateSoundSource.minDistance = 2.5f;
+        stateSoundSource.maxDistance = 20f;
+
+        if (canPlayIdleSound && idleSound != null)
+        {
+            ScheduleNextIdleSound();
+        }
     }
 
     public void SetAIState(StateTypes state)
     {
+        bool wasIdleOrPatrol = hasAIState &&
+            (currentAIState == StateTypes.Idle || currentAIState == StateTypes.Patrol);
+        bool wasChasingOrAttacking = hasAIState &&
+            (currentAIState == StateTypes.Chase || currentAIState == StateTypes.Attack);
+        currentAIState = state;
+        hasAIState = true;
+
+        canPlayIdleSound = state == StateTypes.Idle || state == StateTypes.Patrol;
+        canPlayChaseSound = state == StateTypes.Chase || state == StateTypes.Attack;
+        if (stateSoundSource != null)
+        {
+            bool isIdleOrPatrol = canPlayIdleSound;
+            bool isChasingOrAttacking = canPlayChaseSound;
+            if ((wasIdleOrPatrol && isChasingOrAttacking) ||
+                (wasChasingOrAttacking && isIdleOrPatrol))
+            {
+                stateSoundSource.Stop();
+            }
+        }
+
+        if (canPlayIdleSound && !wasIdleOrPatrol)
+        {
+            ScheduleNextIdleSound();
+        }
+        else if (canPlayChaseSound && !wasChasingOrAttacking && chaseSound != null)
+        {
+            PlayStateSound(chaseSound, chaseSoundMinInterval, chaseSoundMaxInterval, ref nextChaseSoundTime);
+        }
+
         switch (state)
         {
             case StateTypes.Idle:
@@ -35,17 +124,45 @@ public class EnemyAIAnimationController : BaseAIAnimationController
         }
     }
 
+    private void ScheduleNextIdleSound()
+    {
+        nextIdleSoundTime = Time.time + Random.Range(idleSoundMinInterval, idleSoundMaxInterval);
+    }
+
+    private void PlayStateSound(AudioClip clip, float minInterval, float maxInterval, ref float nextPlayTime)
+    {
+        stateSoundSource.clip = clip;
+        stateSoundSource.Play();
+        nextPlayTime = Time.time + clip.length + Random.Range(minInterval, maxInterval);
+    }
+
     public void PlayAttack()
     {
         PlayState(attackAnimationState, fallbackAnimationState);
+        CancelInvoke(nameof(TryHitPlayer));
+        Invoke(nameof(TryHitPlayer), attackHitDelay);
     }
 
     public void TryHitPlayer()
     {
-        if (enemyAIController != null &&
-            enemyAIController.CheckHandsCollision(out _, "Player"))
+        EnemyAIController enemyAIController = GetComponentInParent<EnemyAIController>();
+        if (enemyAIController == null || !enemyAIController.CanDetectTarget())
         {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            return;
         }
+
+        if (!enemyAIController.CheckHandsCollision(out _, "Player", enemyAIController.AttackRange))
+        {
+            return;
+        }
+
+        GenManager genManager = FindAnyObjectByType<GenManager>();
+        if (genManager == null)
+        {
+            Debug.LogError("Cannot respawn the player because GenManager is missing.", this);
+            return;
+        }
+
+        genManager.RespawnPlayer();
     }
 }

@@ -17,7 +17,7 @@ public class ChaseState : IState
 
     public void Execute()
     {
-        if (!aiController.CanSeeTarget())
+        if (!aiController.CanDetectTarget())
         {
             aiController.TransitionToState(StateTypes.Patrol);
             return;

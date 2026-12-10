@@ -5,8 +5,8 @@ using UnityEngine.AI;
 public abstract class AIController : MonoBehaviour
 {
     [Header("Movement and Detection")]
-    [SerializeField] protected float detectionRadius = 10f;
-    [SerializeField] protected float moveSpeed = 3.5f;
+    [SerializeField] protected float detectionRadius = 28f;
+    [SerializeField] protected float moveSpeed = 4f;
     public NavMeshAgent Agent { get; private set; }
     public StateMachine StateMachine { get; private set; }
 
@@ -38,10 +38,10 @@ public abstract class AIController : MonoBehaviour
         StateMachine.TransitionToState(type);
     }
 
-    public bool CheckHandsCollision(out GameObject objectHit, string targetTag)
+    public bool CheckHandsCollision(out GameObject objectHit, string targetTag, float radius = 1f)
     {
         objectHit = null;
-        Collider[] hitColliders = Physics.OverlapSphere(transform.position, 1f);
+        Collider[] hitColliders = Physics.OverlapSphere(transform.position + Vector3.up, radius);
         foreach (var hitCollider in hitColliders)
         {
             if (hitCollider.CompareTag(targetTag))

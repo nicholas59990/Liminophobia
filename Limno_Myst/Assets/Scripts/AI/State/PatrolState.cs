@@ -15,7 +15,7 @@ public class PatrolState : IState
 
     public void Execute()
     {
-        if (aiController.CanSeeTarget())
+        if (aiController.CanDetectTarget())
         {
             aiController.TransitionToState(StateTypes.Chase);
             return;

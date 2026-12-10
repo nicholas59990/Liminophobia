@@ -28,6 +28,7 @@ public class DialogueManager : MonoBehaviour
 
     private Story story;
     private int startFrame;
+    private float previousTimeScale = 1f;
 
     // True while the letters are still appearing
     private bool isTyping;
@@ -54,6 +55,8 @@ public class DialogueManager : MonoBehaviour
 
         story = new Story(inkJSON.text);               
         LastChoiceIndex = -1;
+        previousTimeScale = Time.timeScale;
+        Time.timeScale = 0f;
         IsPlaying = true;
         startFrame = Time.frameCount;
         dialoguePanel.SetActive(true);
@@ -122,7 +125,7 @@ public class DialogueManager : MonoBehaviour
         for (int i = 1; i <= totalLetters; i++)
         {
             dialogueText.maxVisibleCharacters = i;
-            yield return new WaitForSeconds(typingSpeed);
+            yield return new WaitForSecondsRealtime(typingSpeed);
         }
 
         EndTyping();
@@ -227,6 +230,7 @@ public class DialogueManager : MonoBehaviour
         }
 
         IsPlaying = false;
+        Time.timeScale = previousTimeScale;
         dialoguePanel.SetActive(false);
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
