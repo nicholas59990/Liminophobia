@@ -12,7 +12,9 @@ public class DialogueManager : MonoBehaviour
     public static bool IsPlaying { get; private set; }
 
     // The choice selected in the current dialogue (-1 means no choice)
-    public int LastChoiceIndex {get; private set; } = -1;
+    public int LastChoiceIndex { get; private set; } = -1;
+
+    private EnemyAIAnimationController enemy;
 
     [SerializeField] private GameObject dialoguePanel;
     [SerializeField] private TextMeshProUGUI dialogueText;
@@ -61,10 +63,12 @@ public class DialogueManager : MonoBehaviour
     {
         if (IsPlaying) return;
 
-        story = new Story(inkJSON.text);               
+        story = new Story(inkJSON.text);
         LastChoiceIndex = -1;
         previousTimeScale = Time.timeScale;
         Time.timeScale = 0f;
+        enemy = FindFirstObjectByType<EnemyAIAnimationController>();
+        enemy.PauseEnemySound(true);
         IsPlaying = true;
         startFrame = Time.frameCount;
         dialoguePanel.SetActive(true);
@@ -230,13 +234,15 @@ public class DialogueManager : MonoBehaviour
         {
             ObjectiveHUD.Instance.SetObjective(newObjective);
 
-            if (newObjective == "Find the key") 
+            if (newObjective == "Find the key")
             {
                 keyObj.SetActive(true);
             }
         }
 
         IsPlaying = false;
+        enemy = FindFirstObjectByType<EnemyAIAnimationController>();
+        enemy.PauseEnemySound(false);
         Time.timeScale = previousTimeScale;
         dialoguePanel.SetActive(false);
         Cursor.lockState = CursorLockMode.Locked;

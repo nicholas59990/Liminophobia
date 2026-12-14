@@ -7,7 +7,7 @@ public class EnemyAIAnimationController : BaseAIAnimationController
     [SerializeField] private string chaseAnimationState = "Base Layer.BoneWalker_Rig|Run";
     [SerializeField] private string attackAnimationState = "Base Layer.BoneWalker_Rig|Attack";
     [SerializeField] private string fallbackAnimationState = "Base Layer.Idle";
-    [SerializeField, Min(0f)] private float attackHitDelay = 0.2f;
+    [SerializeField, Min(0f)] private float attackHitDelay = 1f;
     private AudioSource stateSoundSource;
     private AudioClip idleSound;
     private AudioClip chaseSound;
@@ -163,6 +163,27 @@ public class EnemyAIAnimationController : BaseAIAnimationController
             return;
         }
 
-        genManager.RespawnPlayer();
+        SceneLoader sceneLoader = FindFirstObjectByType<SceneLoader>();
+
+        if (sceneLoader != null)
+        {
+            sceneLoader.LoadScene("EndScene");
+        }
+        // genManager.RespawnPlayer();
+    }
+
+    public void PauseEnemySound(bool pause)
+    {
+        if (stateSoundSource != null)
+        {
+            if (pause)
+            {
+                stateSoundSource.Pause();
+            }
+            else
+            {
+                stateSoundSource.UnPause();
+            }
+        }
     }
 }

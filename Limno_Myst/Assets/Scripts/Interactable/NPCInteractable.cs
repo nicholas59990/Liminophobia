@@ -230,10 +230,17 @@ public class NPCInteractable : MonoBehaviour, IInteractable
     {
         Debug.Log("Player petted without gloves");
 
-        // Respawn the player at the spawn room
-        if (genManager != null)
+        SceneLoader sceneLoader = FindFirstObjectByType<SceneLoader>();
+
+        if (sceneLoader != null)
         {
-            genManager.RespawnPlayer();
+            sceneLoader.LoadScene("EndScene");
         }
+
+        // // Respawn the player at the spawn room
+        // if (genManager != null)
+        // {
+        //     genManager.RespawnPlayer();
+        // }
     }
 }

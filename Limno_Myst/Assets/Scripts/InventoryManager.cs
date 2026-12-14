@@ -43,6 +43,7 @@ public class InventoryManager : MonoBehaviour
             Time.timeScale = 1;
             InventoryMenu.SetActive(false); // deactivates menu
             menuAct = false;
+            AudioListener.pause = false;
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
         }
@@ -64,6 +65,7 @@ public class InventoryManager : MonoBehaviour
             Time.timeScale = 0;
             InventoryMenu.SetActive(true); // activates menu
             menuAct = true;
+            AudioListener.pause = true;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
         }
@@ -138,6 +140,22 @@ public class InventoryManager : MonoBehaviour
             {
                 itemSlot[i].EmptySlot();
             }
+        }
+    }
+
+    // Clears the entire inventory & hotbar when restarting
+    public void ClearInventory()
+    {
+        // Clear all inventory slots
+        for (int i = 0; i < itemSlot.Length; i++)
+        {
+            itemSlot[i].EmptySlot();
+        }
+
+        // Clear all hotbar slots
+        for (int i = 0; i < hotbarSlots.Length; i++)
+        {
+            hotbarSlots[i].EmptySlot();
         }
     }
 

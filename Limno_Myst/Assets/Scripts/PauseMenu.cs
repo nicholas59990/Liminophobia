@@ -39,6 +39,7 @@ public class PauseMenu : MonoBehaviour
         pausePanel.SetActive(true);
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+        AudioListener.pause = true; // Pause all game audio
     }
 
     // Public so the Resume button can call it
@@ -50,6 +51,7 @@ public class PauseMenu : MonoBehaviour
         controlsPanel.SetActive(false);
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+        AudioListener.pause = false; // Resume all game audio
     }
 
     // Public so the Quit button can call it
