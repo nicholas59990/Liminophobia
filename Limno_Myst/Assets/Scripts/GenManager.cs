@@ -16,11 +16,14 @@ public class GenManager : MonoBehaviour
     [SerializeField] private GameObject BarrierPrefab; // The prefab for a barrier, used to block off areas of the grid
     [SerializeField] private GameObject SpawnRoomPrefab, ExitRoomPrefab; // The prefabs for the spawn and exit rooms, used to place them in the grid
     // [SerializeField] private GameObject PlayerObject;
-
+    [SerializeField] private float npcSpawnHeight = 0.5f; // Spawn height for NPC not to clip through floor
     [SerializeField] private GameObject npcPrefab; // The prefab for Npc
     [SerializeField] private GameObject rocketPrefab; // The prefab for the lost toy rockets
     [SerializeField] private GameObject glovesPrefab; // The prefab for the protective gloves
-    [SerializeField] private bool spawnCollectibles = true; // Determines whether the rockets & gloves spawn
+    [SerializeField] private bool spawnNebulaCollectibles = true; // Determines whether the rockets & gloves spawn
+    [SerializeField] private GameObject cupPrefab; // The prefab for the lost cups
+    [SerializeField] private GameObject bottlePrefab; // The prefab for the lost bottles
+    [SerializeField] private bool spawnSpeedsterCollectibles = true; // Determines whether the cups & bottles spawn
     [SerializeField] private GameObject enemyModel;
     [SerializeField] private RuntimeAnimatorController enemyAnimatorController;
     [SerializeField] private AudioClip enemyIdleSound;
@@ -31,12 +34,14 @@ public class GenManager : MonoBehaviour
     [SerializeField, Min(0f)] private float enemyMinSpawnDistance = 25f;
     [SerializeField, Min(0.01f)] private float enemyScale = 2f;
     private List<GameObject> spawnedRockets = new List<GameObject>(); // Stores the five rockets so they can be revealed when Nebula's quest starts
+    private List<GameObject> spawnedCups = new List<GameObject>(); // Stores the six cups so they can be revealed when Speedster's quest starts
+    private List<GameObject> spawnedBottles = new List<GameObject>(); // Stores the eight bottles so they can be revealed when Speedster's second quest starts
     private GameObject spawnedGloves; // Stores the gloves so they can be revealed after five rockets are returned to Nebula
     private GameObject exitRoom; // Keeps track of the generated exit room
     private GameObject spawnRoom;
     private List<Vector3> generatedRoomPositions = new List<Vector3>(); // Stores only actual room positions, not lights
     public List<GameObject> GeneratedRooms; // A list to keep track of all the rooms that have been generated in the grid
-
+    private Vector3 npcRoomPosition; // Stores the room position used for the NPC
     [Header("Map Generation Settings")]
     public int mapEmptiness; //the chance of an empty room spawning
     public int mapBrightness; //the chance of a light spawning in a room
@@ -49,7 +54,9 @@ public class GenManager : MonoBehaviour
     private IEnumerator Start()
     {
         GenerateWorld();
-        SpawnQuestObjects(); // Spawns Nebula & the five lost toys in random rooms
+        SpawnNPC(); // Spawns the NPC
+        SpawnQuestObjects(); // Spawns the five lost toys in random rooms (Nebula's Quest items)
+        SpawnSpeedsterCollectibles(); // Spawns the six cups & eight bottles in random rooms (Speedster's Quest items)
         BuildRuntimeNavMesh();
         // Wait one frame so DontDestroy can remove any duplicate player first
         yield return null;
@@ -291,8 +298,16 @@ public class GenManager : MonoBehaviour
         currentPosition = Vector3.zero;
     }
 
+    // Spawns the Nebula's collectibles
     private void SpawnQuestObjects()
     {
+
+        // Stops here if Nebula's collectibles should not spawn
+        if (!spawnNebulaCollectibles)
+        {
+            return;
+        }
+
         // Creates a separate list of available room positions
         List<Vector3> availableRooms = new List<Vector3>(generatedRoomPositions);
 
@@ -300,25 +315,13 @@ public class GenManager : MonoBehaviour
         availableRooms.Remove(spawnRoom.transform.position);
         availableRooms.Remove(exitRoom.transform.position);
 
-        // Checks that there are enough rooms for Nebula & the five toys
-        if (availableRooms.Count < 7)
+        // Removes the NPC's room so collectibles can not spawn there
+        availableRooms.Remove(npcRoomPosition);
+
+        // Checks that there are enough rooms the five toys & gloves
+        if (availableRooms.Count < 6)
         {
             Debug.Log("Not enough available rooms to spawn quest objects");
-            return;
-        }
-
-        // Selects a random room for Nebula
-        int ranInd = Random.Range(0, availableRooms.Count);
-        Vector3 catPosition = availableRooms[ranInd];
-        availableRooms.RemoveAt(ranInd);
-
-        // Spawns Nebula
-        GameObject nebula = Instantiate(npcPrefab, catPosition + new Vector3(1.5f, 0.5f, 1.5f), Quaternion.identity, WorldGrid);
-        Debug.Log("Spawned Nebula at " + nebula.transform.position, nebula);
-
-        // Stops here if collectibles should not spawn
-        if (!spawnCollectibles)
-        {
             return;
         }
 
@@ -326,11 +329,11 @@ public class GenManager : MonoBehaviour
         for (int i = 0; i < 5; i++)
         {
             // Selects a random room from the remaining positions
-            ranInd = Random.Range(0, availableRooms.Count);
-            Vector3 toyPosition = availableRooms[ranInd];
+            int toyIndex = Random.Range(0, availableRooms.Count);
+            Vector3 toyPosition = availableRooms[toyIndex];
 
             // Removes the selected position so it can not be used again
-            availableRooms.RemoveAt(ranInd);
+            availableRooms.RemoveAt(toyIndex);
 
             // Spawns the rocket but keeps it hidden until the quest starts
             GameObject rocket = Instantiate(rocketPrefab, toyPosition + new Vector3(1.5f, 0.65f, 1.5f), Quaternion.identity, WorldGrid);
@@ -339,8 +342,8 @@ public class GenManager : MonoBehaviour
         }
 
         // Selects a random room for gloves
-        ranInd = Random.Range(0, availableRooms.Count);
-        Vector3 glovesPosition = availableRooms[ranInd];
+        int gloveIndex = Random.Range(0, availableRooms.Count);
+        Vector3 glovesPosition = availableRooms[gloveIndex];
 
         // Spawns the gloves but keeps them hidden until the rockets are returned
         spawnedGloves = Instantiate(glovesPrefab, glovesPosition + new Vector3(1.5f, 0.65f, 1.5f), Quaternion.identity, WorldGrid);
@@ -362,6 +365,102 @@ public class GenManager : MonoBehaviour
         if (spawnedGloves != null)
         {
             spawnedGloves.SetActive(true);
+        }
+    }
+
+    // Spawns NPC
+    private void SpawnNPC()
+    {
+        // Creates a separate list of available room positions
+        List<Vector3> availableRooms = new List<Vector3>(generatedRoomPositions);
+
+        // Removes the spawn & exit room positions
+        availableRooms.Remove(spawnRoom.transform.position);
+        availableRooms.Remove(exitRoom.transform.position);
+
+        // Selects a random room for Nebula
+        int ranInd = Random.Range(0, availableRooms.Count);
+        npcRoomPosition = availableRooms[ranInd];
+
+        // Spawns NPC
+        GameObject npc = Instantiate(npcPrefab, npcRoomPosition + new Vector3(1.5f, npcSpawnHeight, 1.5f), Quaternion.identity, WorldGrid);
+        Debug.Log("Spawned NPC at " + npc.transform.position, npc);
+    }
+
+    // Spawns the Speedster's collectibles
+    private void SpawnSpeedsterCollectibles()
+    {
+        // Stops here if Speedster collectibles should not spawn
+        if (!spawnSpeedsterCollectibles)
+        {
+            return;
+        }
+
+        // Creates a separate list of available room positions
+        List<Vector3> availableRooms = new List<Vector3>(generatedRoomPositions);
+
+        // Removes the spawn & exit room positions
+        availableRooms.Remove(spawnRoom.transform.position);
+        availableRooms.Remove(exitRoom.transform.position);
+
+        // Removes the NPC's room so collectibles can not spawn there
+        availableRooms.Remove(npcRoomPosition);
+
+        // Checks that there are enough rooms for Cups & Bottles
+        if (availableRooms.Count < 14)
+        {
+            Debug.Log("Not enough available rooms to spawn quest objects");
+            return;
+        }
+
+        // Spawn six cups (Each in a random room)
+        for (int i = 0; i < 6; i++)
+        {
+            // Selects a random room from the remaining positions
+            int cupIndex = Random.Range(0, availableRooms.Count);
+            Vector3 cupPosition = availableRooms[cupIndex];
+
+            // Removes the selected position so it can not be used again
+            availableRooms.RemoveAt(cupIndex);
+
+            // Spawns the cup but keeps it hidden until the quest starts
+            GameObject cup = Instantiate(cupPrefab, cupPosition + new Vector3(1.5f, 0.65f, 1.5f), Quaternion.identity, WorldGrid);
+            cup.SetActive(false);
+            spawnedCups.Add(cup);
+        }
+
+        // Spawn eight bottles (Each in a random room)
+        for (int i = 0; i < 8; i++)
+        {
+            // Selects a random room from the remaining positions
+            int bottleIndex = Random.Range(0, availableRooms.Count);
+            Vector3 bottlePosition = availableRooms[bottleIndex];
+
+            // Removes the selected position so it can not be used again
+            availableRooms.RemoveAt(bottleIndex);
+
+            // Spawns the bottle but keeps it hidden until the quest starts
+            GameObject bottle = Instantiate(bottlePrefab, bottlePosition + new Vector3(1.5f, 0.65f, 1.5f), Quaternion.identity, WorldGrid);
+            bottle.SetActive(false);
+            spawnedBottles.Add(bottle);
+        }
+    }
+
+    // Makes the cups visible when Speedster's quest starts
+    public void RevealCups()
+    {
+        foreach (GameObject cup in spawnedCups)
+        {
+            cup.SetActive(true);
+        }
+    }
+
+    // Makes the bottles visible after the player returns the six cups
+    public void RevealBottles()
+    {
+        foreach (GameObject bottle in spawnedBottles)
+        {
+            bottle.SetActive(true);
         }
     }
 }

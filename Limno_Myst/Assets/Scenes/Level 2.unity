@@ -223,6 +223,26 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6974945426572879479, guid: 116748c647acecc4b899ba279b0777fe, type: 3}
+      propertyPath: itemSOs.Array.size
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6974945426572879479, guid: 116748c647acecc4b899ba279b0777fe, type: 3}
+      propertyPath: 'itemSOs.Array.data[3]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 40f70a3220d312b4b80f597bb49173ea, type: 2}
+    - target: {fileID: 6974945426572879479, guid: 116748c647acecc4b899ba279b0777fe, type: 3}
+      propertyPath: 'itemSOs.Array.data[4]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 2cd246076c9b61c4c8281460c3ead890, type: 2}
+    - target: {fileID: 6974945426572879479, guid: 116748c647acecc4b899ba279b0777fe, type: 3}
+      propertyPath: 'itemSOs.Array.data[5]'
+      value: 
+      objectReference: {fileID: 11400000, guid: aca617c8bbac92b44b3b4a61ffcc11af, type: 2}
+    - target: {fileID: 6974945426572879479, guid: 116748c647acecc4b899ba279b0777fe, type: 3}
+      propertyPath: 'itemSOs.Array.data[6]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 3dbf8c2914134084199d6ff4a35a09cc, type: 2}
     - target: {fileID: 7310557043469302122, guid: 116748c647acecc4b899ba279b0777fe, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -348,10 +368,14 @@ MonoBehaviour:
   BarrierPrefab: {fileID: 8881552939917531238, guid: 5f82d26f658168e489c5a77e234e0c8b, type: 3}
   SpawnRoomPrefab: {fileID: 8881552939917531238, guid: 4329cbbbe6cfb4e43842a711c7db7884, type: 3}
   ExitRoomPrefab: {fileID: 8881552939917531238, guid: 0257b9de5d41fc540909ff6a5154afe3, type: 3}
+  npcSpawnHeight: 0.5
   npcPrefab: {fileID: 8654500302932203843, guid: 7357597efa105b343bab6bb80d530673, type: 3}
   rocketPrefab: {fileID: 1705312310137871940, guid: 3b5ee2229aa967044afc7467748c3120, type: 3}
   glovesPrefab: {fileID: 1482242407212323299, guid: f8c0debc4b18dba4ab09c92c8105ea15, type: 3}
-  spawnCollectibles: 0
+  spawnNebulaCollectibles: 0
+  cupPrefab: {fileID: 4172041732690197505, guid: c9e0653321f23d3479e578b7d952d916, type: 3}
+  bottlePrefab: {fileID: 7474479671126018106, guid: 4ccc351f7f31f6340aeae6dc039bbfb7, type: 3}
+  spawnSpeedsterCollectibles: 1
   enemyModel: {fileID: 3490026887102114920, guid: e0a2ae8d8ae1c1f4b83e337da0b6f6b4, type: 3}
   enemyAnimatorController: {fileID: 9100000, guid: f6482d4ee17f77042b91e0a421b67d08, type: 2}
   enemyIdleSound: {fileID: 8300000, guid: 25d1468254d5a4e4fa421d3bc610293e, type: 3}

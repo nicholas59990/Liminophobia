@@ -19,18 +19,45 @@ public class NPCInteractable : MonoBehaviour, IInteractable
     // Leave hasQuest unticked for normal NPCs
     [SerializeField] private bool hasQuest = false;
 
+    // Determines whether this NPC uses Speedster's quest progression
+    [SerializeField] private bool isSpeedster = false;
+
     // Talks again with fewer toys than needed (Nebula)
     [SerializeField] private TextAsset toysReminderJSON;
+
     // Hands over the toys, asks for the gloves (Nebulas)
     [SerializeField] private TextAsset toysDoneJSON;
 
     [SerializeField] private TextAsset petOfferJSON;
-
     // Petting works & reward is given (Nebula)
     [SerializeField] private TextAsset petSuccessJSON;
+
     // Everything finished
     [SerializeField] private TextAsset questDoneJSON;
 
+    // Dialogue played when the player has not collected enough cups
+    [SerializeField] private TextAsset cupsReminderJSON;
+
+    // Dialogue played after the player collects all six cups
+    [SerializeField] private TextAsset cupsDoneJSON;
+
+    // Dialogue played when player has not collected enough bottles
+    [SerializeField] private TextAsset bottlesReminderJSON;
+
+    // Dialogue played after player collects all eight bottles
+    [SerializeField] private TextAsset bottlesDoneJSON;
+
+    // Speedster's one time trade dialogue
+    [SerializeField] private TextAsset speedsterTradeJSON;
+
+    // Dialogue played after Speedster's quest is completed
+    [SerializeField] private TextAsset SpeedsterDoneJSON;
+
+    // Names of the collectible items in inventory
+    [SerializeField] private string cupName = "Cup";
+    [SerializeField] private int cupsNeeded = 6;
+    [SerializeField] private string bottleName = "Booze";
+    [SerializeField] private int bottlesNeeded = 8;
     [SerializeField] private string toyName = "Rocket";
     [SerializeField] private int toysNeeded = 5;
     [SerializeField] private string glovesName = "Gloves";
@@ -41,8 +68,17 @@ public class NPCInteractable : MonoBehaviour, IInteractable
     // Sound played after successfully petting Nebula
     [SerializeField] private AudioClip petSound;
 
-    // Where the quest is at
-    private enum Stage { Intro, FindToys, FindGloves, Done }
+    // Where the quest is at (For Nebula & Speedster)
+    private enum Stage
+    {
+        Intro,
+        FindToys,
+        FindGloves,
+        FindCups,
+        FindBottles,
+        SpeedsterTrade,
+        Done,
+    }
     private Stage stage = Stage.Intro;
 
     // True while a quest dialogue is running
@@ -64,7 +100,8 @@ public class NPCInteractable : MonoBehaviour, IInteractable
         genManager = FindObjectOfType<GenManager>();
     }
 
-    public void Interact(PlayerInteract playerInteract){
+    public void Interact(PlayerInteract playerInteract)
+    {
 
         // Ignore it if a dialogue is already open
         if (DialogueManager.IsPlaying)
@@ -100,7 +137,15 @@ public class NPCInteractable : MonoBehaviour, IInteractable
     // Quest Mode
     private void QuestInteract()
     {
-        switch(stage)
+
+        // Uses Speedster's separate quest progression when the NPC is Speedster
+        if (isSpeedster)
+        {
+            SpeedsterQuestInteract();
+            return;
+        }
+
+        switch (stage)
         {
             case Stage.Intro:
                 StartCoroutine(Talk(inkJSON, () =>
@@ -116,20 +161,20 @@ public class NPCInteractable : MonoBehaviour, IInteractable
             case Stage.FindToys:
                 if (inventoryManager.CountItem(toyName) >= toysNeeded)
                 {
-                StartCoroutine(Talk(toysDoneJSON, () =>
-                    {
-                        // Removes the five rockets from the player's inventory
-                        inventoryManager.RemoveItem(toyName);
+                    StartCoroutine(Talk(toysDoneJSON, () =>
+                        {
+                            // Removes the five rockets from the player's inventory
+                            inventoryManager.RemoveItem(toyName);
 
-                        // Moves the quest to the gloves stage
-                        stage = Stage.FindGloves;
+                            // Moves the quest to the gloves stage
+                            stage = Stage.FindGloves;
 
-                        // Reveals the gloves after Kitty receives the rockets
-                        genManager.RevealGloves();
+                            // Reveals the gloves after Kitty receives the rockets
+                            genManager.RevealGloves();
 
-                        // Handle the player's Yes or No choice
-                        HandlePetChoice();
-                    }));
+                            // Handle the player's Yes or No choice
+                            HandlePetChoice();
+                        }));
                 }
                 else
                 {
@@ -197,7 +242,7 @@ public class NPCInteractable : MonoBehaviour, IInteractable
         // }
 
         // Play the petting sound
-        if(petSound != null)
+        if (petSound != null)
         {
             AudioSource.PlayClipAtPoint(petSound, transform.position);
         }
@@ -226,6 +271,26 @@ public class NPCInteractable : MonoBehaviour, IInteractable
         // TODO: NPC Rescue
     }
 
+    // Gives Speedster's key reward after receiving the eight bottles
+    private void GiveSpeedsterReward()
+    {
+        // Put the key straight into the inventory
+        if (rewardPref != null)
+        {
+            Item reward = rewardPref.GetComponent<Item>();
+            if (reward != null)
+            {
+                int leftover = inventoryManager.AddItem(reward.itemName, reward.quantity, reward.sprite, reward.itemDescription);
+
+                // Inventory Full
+                if (leftover > 0)
+                {
+                    Instantiate(rewardPref, transform.position + transform.forward, Quaternion.identity);
+                }
+            }
+        }
+    }
+
     private void KillPlayer()
     {
         Debug.Log("Player petted without gloves");
@@ -242,5 +307,80 @@ public class NPCInteractable : MonoBehaviour, IInteractable
         // {
         //     genManager.RespawnPlayer();
         // }
+    }
+
+    // Handles Speedster's separate quest progression
+    private void SpeedsterQuestInteract()
+    {
+        switch (stage)
+        {
+            case Stage.Intro:
+                StartCoroutine(Talk(inkJSON, () =>
+                {
+                    // Moves Speedster's quest to the cup finding stage
+                    stage = Stage.FindCups;
+
+                    // Reveals the six cups after the introduction dialogue
+                    genManager.RevealCups();
+                }));
+                break;
+
+            case Stage.FindCups:
+                if (inventoryManager.CountItem(cupName) >= cupsNeeded)
+                {
+                    StartCoroutine(Talk(cupsDoneJSON, () =>
+                        {
+                            // Removes the six cups from the player's inventory
+                            inventoryManager.RemoveItem(cupName);
+
+                            // Moves the quest to the bottle finding stage
+                            stage = Stage.FindBottles;
+
+                            // Reveals the eight bottles after Speedster receives the cups
+                            genManager.RevealBottles();
+                        }));
+                }
+                else
+                {
+                    // Remind the player to collect the remaining cups
+                    StartCoroutine(Talk(cupsReminderJSON, null));
+                }
+                break;
+
+            case Stage.FindBottles:
+                if (inventoryManager.CountItem(bottleName) >= bottlesNeeded)
+                {
+                    StartCoroutine(Talk(bottlesDoneJSON, () =>
+                        {
+                            // Removes the eight bottles from the player's inventory
+                            inventoryManager.RemoveItem(bottleName);
+
+                            // Moves the quest to Speedster's trade stage
+                            stage = Stage.SpeedsterTrade;
+
+                            // Gives the player the key after receiving the eight bottles
+                            GiveSpeedsterReward();
+                        }));
+                }
+                else
+                {
+                    // Remind the player to collect the remaining bottles
+                    StartCoroutine(Talk(bottlesReminderJSON, null));
+                }
+                break;
+
+            case Stage.SpeedsterTrade:
+                // StartCoroutine(Talk(speedsterTradeJSON, () =>
+                // {
+                //     // Moves Speedster's quest to its completed stage
+                //     stage = Stage.Done;
+                // }));
+                break;
+
+            case Stage.Done:
+                // Plays Speedster's final dialogue after the quest is completed
+                StartCoroutine(Talk(SpeedsterDoneJSON, null));
+                break;
+        }
     }
 }

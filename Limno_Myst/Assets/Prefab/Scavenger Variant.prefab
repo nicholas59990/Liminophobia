@@ -2002,20 +2002,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0493cdbd55096fd4295796ff52b55304, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractable
-  inkJSON: {fileID: 0}
+  inkJSON: {fileID: 4900000, guid: b1771b98c015a5244bf3673ac05d2e9c, type: 3}
   inkJSONAfterKey: {fileID: 0}
   itemNeeded: Key
   dialogueCameraPoint: {fileID: 0}
-  hasQuest: 0
+  hasQuest: 1
+  isSpeedster: 1
   toysReminderJSON: {fileID: 0}
   toysDoneJSON: {fileID: 0}
   petOfferJSON: {fileID: 0}
   petSuccessJSON: {fileID: 0}
   questDoneJSON: {fileID: 0}
+  cupsReminderJSON: {fileID: 4900000, guid: 2bb7f70945bb4884ea9bd411758e4b57, type: 3}
+  cupsDoneJSON: {fileID: 4900000, guid: 6095c2616c0b299499e6be09ec9783ed, type: 3}
+  bottlesReminderJSON: {fileID: 4900000, guid: d708d7fb32512b040b68f28ef005cc2b, type: 3}
+  bottlesDoneJSON: {fileID: 4900000, guid: abc9b9d3877978d42a568a8a5dc77d2f, type: 3}
+  speedsterTradeJSON: {fileID: 4900000, guid: 0597ab4af6e4fda4eadb35b86c7151ae, type: 3}
+  SpeedsterDoneJSON: {fileID: 4900000, guid: 30d619d5f723e8041bc928b9f8ba31f2, type: 3}
+  cupName: Cup
+  cupsNeeded: 6
+  bottleName: Booze
+  bottlesNeeded: 8
   toyName: Rocket
   toysNeeded: 5
   glovesName: Gloves
-  rewardPref: {fileID: 0}
+  rewardPref: {fileID: 5373371347413460991, guid: e15a63662ac2bc54f9c5d0dac9bc72cf, type: 3}
   petSound: {fileID: 0}
 --- !u!1 &8861573817231657434
 GameObject:
