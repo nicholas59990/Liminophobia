@@ -117,6 +117,8 @@ public class NPCInteractable : MonoBehaviour, IInteractable
         {
             Camera.main.transform.position = dialogueCameraPoint.position;
             Camera.main.transform.rotation = dialogueCameraPoint.rotation;
+            // Camera.main.transform.position = dialogueCameraPoint.position;
+            // Camera.main.transform.LookAt(transform.position + Vector3.up * 1.5f);
         }
 
         // Quest NPCs follow their stages
@@ -312,7 +314,7 @@ public class NPCInteractable : MonoBehaviour, IInteractable
                 // Inventory Full
                 if (leftover > 0)
                 {
-                    Instantiate(rewardPref, transform.position + transform.forward, Quaternion.identity);
+                    Instantiate(energyDrinkPref, transform.position + transform.forward, Quaternion.identity);
                 }
             }
         }
@@ -390,6 +392,12 @@ public class NPCInteractable : MonoBehaviour, IInteractable
 
                             // Gives the player the key after receiving the eight bottles
                             GiveSpeedsterReward();
+
+                            // Reveals the separate bottle for trade only if player agreed to the trade
+                            if (DialogueManager.Instance.LastChoiceIndex == 1)
+                            {
+                                genManager.RevealTradeBottle();
+                            }
                         }));
                 }
                 else

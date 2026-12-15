@@ -23,6 +23,7 @@ public class GenManager : MonoBehaviour
     [SerializeField] private bool spawnNebulaCollectibles = true; // Determines whether the rockets & gloves spawn
     [SerializeField] private GameObject cupPrefab; // The prefab for the lost cups
     [SerializeField] private GameObject bottlePrefab; // The prefab for the lost bottles
+    [SerializeField] private GameObject tradeBottlePrefab; // The prefab for Speedster's trade
     [SerializeField] private bool spawnSpeedsterCollectibles = true; // Determines whether the cups & bottles spawn
     [SerializeField] private GameObject enemyModel;
     [SerializeField] private RuntimeAnimatorController enemyAnimatorController;
@@ -36,6 +37,7 @@ public class GenManager : MonoBehaviour
     private List<GameObject> spawnedRockets = new List<GameObject>(); // Stores the five rockets so they can be revealed when Nebula's quest starts
     private List<GameObject> spawnedCups = new List<GameObject>(); // Stores the six cups so they can be revealed when Speedster's quest starts
     private List<GameObject> spawnedBottles = new List<GameObject>(); // Stores the eight bottles so they can be revealed when Speedster's second quest starts
+    private GameObject spawnedTradeBottle; // Stores the trade bottle so they can be revealed after 8 bottles are returned
     private GameObject spawnedGloves; // Stores the gloves so they can be revealed after five rockets are returned to Nebula
     private GameObject exitRoom; // Keeps track of the generated exit room
     private GameObject spawnRoom;
@@ -406,8 +408,8 @@ public class GenManager : MonoBehaviour
         // Removes the NPC's room so collectibles can not spawn there
         availableRooms.Remove(npcRoomPosition);
 
-        // Checks that there are enough rooms for Cups & Bottles
-        if (availableRooms.Count < 14)
+        // Checks that there are enough rooms for Cups, Trade Bottle, & Bottles
+        if (availableRooms.Count < 15)
         {
             Debug.Log("Not enough available rooms to spawn quest objects");
             return;
@@ -444,6 +446,14 @@ public class GenManager : MonoBehaviour
             bottle.SetActive(false);
             spawnedBottles.Add(bottle);
         }
+
+        // Selects a random room for Speedster's trade bottle
+        int tradeBottleIndex = Random.Range(0, availableRooms.Count);
+        Vector3 tradeBottlePosition = availableRooms[tradeBottleIndex];
+
+        // Spawns the separate trade bottle but keeps it hidden until trade is offered
+        spawnedTradeBottle = Instantiate(tradeBottlePrefab, tradeBottlePosition + new Vector3(1.5f, 0.65f, 1.5f), Quaternion.identity, WorldGrid);
+        spawnedTradeBottle.SetActive(false);
     }
 
     // Makes the cups visible when Speedster's quest starts
@@ -461,6 +471,15 @@ public class GenManager : MonoBehaviour
         foreach (GameObject bottle in spawnedBottles)
         {
             bottle.SetActive(true);
+        }
+    }
+
+    // Makes the trade bottle visible after the player returns the eight bottles of booze
+    public void RevealTradeBottle()
+    {
+        if (spawnedTradeBottle != null)
+        {
+            spawnedTradeBottle.SetActive(true);
         }
     }
 }

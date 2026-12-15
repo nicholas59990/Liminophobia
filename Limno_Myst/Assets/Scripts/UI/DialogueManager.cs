@@ -20,6 +20,9 @@ public class DialogueManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI dialogueText;
     [SerializeField] private Button[] choiceButtons;
 
+    // private bool useSmallChoiceText;
+    // private float[] originalChoiceFontSizes;
+
     // Seconds between each letter
     [SerializeField] private float typingSpeed = 0.04f;
 
@@ -50,6 +53,14 @@ public class DialogueManager : MonoBehaviour
         IsPlaying = false;
         dialoguePanel.SetActive(false);
 
+        // Saves the original font sizes for each choice button
+        // originalChoiceFontSizes = new float[choiceButtons.Length];
+
+        // for (int i = 0; i < choiceButtons.Length; i++)
+        // {
+        //     originalChoiceFontSizes[i] = choiceButtons[i].GetComponentInChildren<TextMeshProUGUI>().fontSize;
+        // }
+
         // Find the Audio Source on this object
         typingSource = GetComponent<AudioSource>();
         if (typingSource != null)
@@ -72,6 +83,7 @@ public class DialogueManager : MonoBehaviour
         IsPlaying = true;
         startFrame = Time.frameCount;
         dialoguePanel.SetActive(true);
+        // useSmallChoiceText = smallChoices;
         ContinueStory();
     }
 
@@ -190,7 +202,9 @@ public class DialogueManager : MonoBehaviour
             if (i < count)
             {
                 choiceButtons[i].gameObject.SetActive(true);
-                choiceButtons[i].GetComponentInChildren<TextMeshProUGUI>().text = story.currentChoices[i].text;
+                TextMeshProUGUI choiceText = choiceButtons[i].GetComponentInChildren<TextMeshProUGUI>();
+                choiceText.text = story.currentChoices[i].text;
+                // choiceText.fontSize = useSmallChoiceText ? originalChoiceFontSizes[i] * 0.6f : originalChoiceFontSizes[i];
 
                 int index = i; // copy for the click event
                 choiceButtons[i].onClick.RemoveAllListeners();
