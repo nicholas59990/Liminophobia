@@ -11,15 +11,16 @@ public class GenManager : MonoBehaviour
     [SerializeField] private Transform WorldGrid;
     [SerializeField] private List<GameObject> RoomPrefabs;
     [SerializeField] private List<GameObject> LightPrefabs;
-    [SerializeField] private int mapSize; //MUST BE A SQUARE NUMBER OR IT BREAKS!!!
+    [SerializeField] private int mapSize; // MUST BE A SQUARE NUMBER OR IT BREAKS!!!
     [SerializeField] private GameObject EmptyRoomPrefab; // The prefab for an empty room, used to fill in gaps in the grid
     [SerializeField] private GameObject BarrierPrefab; // The prefab for a barrier, used to block off areas of the grid
     [SerializeField] private GameObject SpawnRoomPrefab, ExitRoomPrefab; // The prefabs for the spawn and exit rooms, used to place them in the grid
     // [SerializeField] private GameObject PlayerObject;
 
-    [SerializeField] private GameObject nebulaPrefab; // The prefab for Nebula
+    [SerializeField] private GameObject npcPrefab; // The prefab for Npc
     [SerializeField] private GameObject rocketPrefab; // The prefab for the lost toy rockets
     [SerializeField] private GameObject glovesPrefab; // The prefab for the protective gloves
+    [SerializeField] private bool spawnCollectibles = true; // Determines whether the rockets & gloves spawn
     [SerializeField] private GameObject enemyModel;
     [SerializeField] private RuntimeAnimatorController enemyAnimatorController;
     [SerializeField] private AudioClip enemyIdleSound;
@@ -189,14 +190,14 @@ public class GenManager : MonoBehaviour
     {
         if (enemyModel == null || enemyAnimatorController == null)
         {
-            Debug.LogError("Assign the Bonewalker model and its Animator Controller on GenManager.", this);
+            // Debug.LogError("Assign the Bonewalker model and its Animator Controller on GenManager.", this);
             return;
         }
 
         GameObject player = GameObject.FindWithTag("Player");
         if (player == null)
         {
-            Debug.LogError("Cannot spawn Bonewalkers because no active object has the Player tag.", this);
+            //Debug.LogError("Cannot spawn Bonewalkers because no active object has the Player tag.", this);
             return;
         }
 
@@ -277,7 +278,7 @@ public class GenManager : MonoBehaviour
             enemy.AddComponent<EnemyAIController>();
         }
 
-        Debug.Log("Spawned Bonewalker at " + enemy.transform.position, enemy);
+        //Debug.Log("Spawned Bonewalker at " + enemy.transform.position, enemy);
     }
 
     public void NextState()
@@ -312,8 +313,14 @@ public class GenManager : MonoBehaviour
         availableRooms.RemoveAt(ranInd);
 
         // Spawns Nebula
-        GameObject nebula = Instantiate(nebulaPrefab, catPosition + new Vector3(1.5f, 0.5f, 1.5f), Quaternion.identity, WorldGrid);
+        GameObject nebula = Instantiate(npcPrefab, catPosition + new Vector3(1.5f, 0.5f, 1.5f), Quaternion.identity, WorldGrid);
         Debug.Log("Spawned Nebula at " + nebula.transform.position, nebula);
+
+        // Stops here if collectibles should not spawn
+        if (!spawnCollectibles)
+        {
+            return;
+        }
 
         // Spawn five rockets (Each in a random room)
         for (int i = 0; i < 5; i++)
