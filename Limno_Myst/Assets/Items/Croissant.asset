@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81bb3cbae95ee5a4b998f59eea06130e, type: 3}
   m_Name: Croissant
   m_EditorClassIdentifier: Assembly-CSharp::ItemSO
-  itemName: 
+  itemName: Croissant
   statToChange: 0
   amountToChangeStat: 0
   duration: 5
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 109882609642843039, guid: c5021df5b5be1cd4ca57333d6163c287, type: 3}
   consumable: 1

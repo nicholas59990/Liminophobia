@@ -61,7 +61,10 @@ public class NPCInteractable : MonoBehaviour, IInteractable
     [SerializeField] private string toyName = "Rocket";
     [SerializeField] private int toysNeeded = 5;
     [SerializeField] private string glovesName = "Gloves";
+    [SerializeField] private string tradeBottleName = "Bottle";
 
+    // The Trade Item prefab
+    [SerializeField] private GameObject energyDrinkPref;
     // The Key pickup prefab
     [SerializeField] private GameObject rewardPref;
 
@@ -291,6 +294,33 @@ public class NPCInteractable : MonoBehaviour, IInteractable
         }
     }
 
+    // Trades one Bottle (Bottle_002) for a energy drink
+    private void GiveEnergyDrink()
+    {
+        // Removes the trade bottle from inventory
+        inventoryManager.RemoveItem(tradeBottleName);
+
+        // Adds the Energy Drink to player's inventory
+        if (energyDrinkPref != null)
+        {
+            Item reward = energyDrinkPref.GetComponent<Item>();
+
+            if (reward != null)
+            {
+                int leftover = inventoryManager.AddItem(reward.itemName, reward.quantity, reward.sprite, reward.itemDescription);
+
+                // Inventory Full
+                if (leftover > 0)
+                {
+                    Instantiate(rewardPref, transform.position + transform.forward, Quaternion.identity);
+                }
+            }
+        }
+
+        // Prevents the player from trading again
+        stage = Stage.Done;
+    }
+
     private void KillPlayer()
     {
         Debug.Log("Player petted without gloves");
@@ -370,11 +400,14 @@ public class NPCInteractable : MonoBehaviour, IInteractable
                 break;
 
             case Stage.SpeedsterTrade:
-                // StartCoroutine(Talk(speedsterTradeJSON, () =>
-                // {
-                //     // Moves Speedster's quest to its completed stage
-                //     stage = Stage.Done;
-                // }));
+                StartCoroutine(Talk(speedsterTradeJSON, () =>
+                {
+                    // Checks whether the player has the trade bottle
+                    if (inventoryManager.CountItem(tradeBottleName) >= 1)
+                    {
+                        GiveEnergyDrink();
+                    }
+                }));
                 break;
 
             case Stage.Done:

@@ -4,7 +4,7 @@
 
 "You're not supposed to be here."
 
-*He squints at you.*
+He squints at you.
 
 "Actually... nobody's supposed to be here. Heh."
 
@@ -12,7 +12,7 @@
 "Could run circles around anyone."
 "Now look at me..."
 
-*He takes a moment before speaking again.*
+He takes a moment before speaking again.
 
 "Anyway. What d'you want?"
 

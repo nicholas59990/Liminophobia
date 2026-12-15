@@ -1,6 +1,6 @@
 ﻿VAR objective = ""
 
-*The Speedster notices you approaching.*
+The Speedster notices you approaching.
 
 "Well, I'll be damned..."
 "Eight bottles. You actually did it"

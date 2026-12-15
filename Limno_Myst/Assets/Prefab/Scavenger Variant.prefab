@@ -2026,6 +2026,8 @@ MonoBehaviour:
   toyName: Rocket
   toysNeeded: 5
   glovesName: Gloves
+  tradeBottleName: Bottle
+  energyDrinkPref: {fileID: 2504420113897430954, guid: 065e4bc935d7450468afbc7b10b34677, type: 3}
   rewardPref: {fileID: 5373371347413460991, guid: e15a63662ac2bc54f9c5d0dac9bc72cf, type: 3}
   petSound: {fileID: 0}
 --- !u!1 &8861573817231657434

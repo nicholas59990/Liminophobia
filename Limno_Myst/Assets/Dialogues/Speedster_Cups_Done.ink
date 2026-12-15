@@ -1,6 +1,6 @@
 ﻿VAR objective = ""
 
-*The Speedster notices you approaching with the cups.*
+The Speedster notices you approaching with the cups.
 
 "Well, would ya look at that..."
 "You actually found 'em. Six cups. Heh."

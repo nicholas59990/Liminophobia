@@ -128,5 +128,6 @@ MonoBehaviour:
   itemName: Bottle
   quantity: 1
   sprite: {fileID: 21300000, guid: 96a80c60432be134dbf0a7d4ed0e6c1e, type: 3}
-  itemDescription: 
+  itemDescription: A dusty bottle of strong liquor. The Speedster seems particularly
+    interested in this one. Maybe it's worth something to him
   pickupSound: {fileID: 8300000, guid: 394405de0fac4e14782b0423acf95e3a, type: 3}
