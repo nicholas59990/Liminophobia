@@ -57,6 +57,8 @@ public class GenManager : MonoBehaviour
     {
         GenerateWorld();
 
+        ReduceHidingSpots();
+
         if (SceneManager.GetActiveScene().name == "Level 1")
         {
             ObjectiveHUD.Instance.SetObjective("Explore Level 1");
@@ -138,6 +140,39 @@ public class GenManager : MonoBehaviour
                     GeneratedRooms[exitRoomReplace] = exitRoom; //Replaces the old room with the new exit room
                     break;
             }
+        }
+    }
+
+    // Reduces the number of hiding spots in Level 2
+    private void ReduceHidingSpots()
+    {
+        // Only reduce hiding spots in Level 2
+        if (SceneManager.GetActiveScene().name != "Level 2")
+        {
+            return;
+        }
+
+        List<HideInteractable> hidingSpots = new List<HideInteractable>();
+
+        // Collects all hiding spots from the generated room
+        foreach (GameObject room in GeneratedRooms)
+        {
+            if (room != null)
+            {
+                hidingSpots.AddRange(room.GetComponentsInChildren<HideInteractable>(true));
+            }
+        }
+
+        // Calculate 15 % of the available hiding spots
+        int spotsToDisable = Mathf.RoundToInt(hidingSpots.Count * 0.15f);
+
+        // Randomly disables the selected hiding spots
+        for (int i = 0; i < spotsToDisable; i++)
+        {
+            int randInd = Random.Range(0, hidingSpots.Count);
+
+            hidingSpots[randInd].gameObject.SetActive(false);
+            hidingSpots.RemoveAt(randInd);
         }
     }
 
