@@ -153,6 +153,9 @@ public class NPCInteractable : MonoBehaviour, IInteractable
         switch (stage)
         {
             case Stage.Intro:
+
+                ObjectiveHUD.Instance.CompleteObjective();
+
                 StartCoroutine(Talk(inkJSON, () =>
                 {
                     // Moves Nebula's quest to the toy finding stage
@@ -351,6 +354,9 @@ public class NPCInteractable : MonoBehaviour, IInteractable
         switch (stage)
         {
             case Stage.Intro:
+
+                ObjectiveHUD.Instance.CompleteObjective();
+
                 StartCoroutine(Talk(inkJSON, () =>
                 {
                     // Only starts the cup quest if the player asks for help

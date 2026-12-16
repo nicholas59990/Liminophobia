@@ -67,6 +67,11 @@ public class GenManager : MonoBehaviour
             ObjectiveHUD.Instance.SetObjective("Explore Level 2");
         }
 
+        if (SceneManager.GetActiveScene().name == "Level 3")
+        {
+            ObjectiveHUD.Instance.SetObjective("Explore Level 3");
+        }
+
         SpawnNPC(); // Spawns the NPC
         SpawnQuestObjects(); // Spawns the five lost toys in random rooms (Nebula's Quest items)
         SpawnSpeedsterCollectibles(); // Spawns the six cups & eight bottles in random rooms (Speedster's Quest items)

@@ -339,23 +339,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   WorldGrid: {fileID: 2074938959}
   RoomPrefabs:
-  - {fileID: 8881552939917531238, guid: c9f46addd6dd40143bd1a1951d30ba95, type: 3}
-  - {fileID: 8881552939917531238, guid: b6be1b4286cb0ce429c8265c7dd1cefc, type: 3}
-  - {fileID: 8881552939917531238, guid: 9df33e39cc9ebc842be704284305a200, type: 3}
-  - {fileID: 8881552939917531238, guid: debd6ff057399a441a4513af5e0fd8da, type: 3}
-  - {fileID: 8881552939917531238, guid: af542f13fa5d6de47833d0f5ef8e7b32, type: 3}
-  - {fileID: 8881552939917531238, guid: 80774381dd31fd14fb16f3334b0bf7b2, type: 3}
-  - {fileID: 8881552939917531238, guid: e53492908509e4b4e9434cc35a69317a, type: 3}
-  - {fileID: 8881552939917531238, guid: b66983b575d6d3b4aaa973c87adf2058, type: 3}
-  - {fileID: 8881552939917531238, guid: 161a7b5e0a5adc84dbc54616d3cca3d5, type: 3}
-  - {fileID: 8881552939917531238, guid: 161a7b5e0a5adc84dbc54616d3cca3d5, type: 3}
+  - {fileID: 8881552939917531238, guid: f3a8bd430ca6cf34c948fa9d5ecfa2d7, type: 3}
+  - {fileID: 8881552939917531238, guid: 610372d0cab17ef4fb3e131f50184df5, type: 3}
+  - {fileID: 8881552939917531238, guid: b7949f22eeedf1c4ea4b11408f7bdcbe, type: 3}
+  - {fileID: 8881552939917531238, guid: 2d0c5596e21fc0a4fbba7091e250d922, type: 3}
+  - {fileID: 8881552939917531238, guid: e6bd4c061f8304e48829dfba111d629e, type: 3}
+  - {fileID: 8881552939917531238, guid: 1100bb2706cae4f4d80d13dcbab87390, type: 3}
+  - {fileID: 8881552939917531238, guid: 8dec65e9dd50b324f9eda0d934ad51f2, type: 3}
+  - {fileID: 8881552939917531238, guid: f84c2bc8011bba74f931ab31a1770c59, type: 3}
+  - {fileID: 8881552939917531238, guid: 66f2ce9804cb43f40810e8fb1651c10f, type: 3}
+  - {fileID: 8881552939917531238, guid: 66f2ce9804cb43f40810e8fb1651c10f, type: 3}
   LightPrefabs:
-  - {fileID: 8881552939917531238, guid: 5a69cc3e46220d84882884fe30f12a14, type: 3}
+  - {fileID: 8881552939917531238, guid: 04e1687e869915649a27c4982031622e, type: 3}
   mapSize: 64
-  EmptyRoomPrefab: {fileID: 8881552939917531238, guid: d062fa6c87c670848adfcc926ccca4bf, type: 3}
-  BarrierPrefab: {fileID: 8881552939917531238, guid: 5f82d26f658168e489c5a77e234e0c8b, type: 3}
-  SpawnRoomPrefab: {fileID: 8881552939917531238, guid: 4329cbbbe6cfb4e43842a711c7db7884, type: 3}
-  ExitRoomPrefab: {fileID: 8881552939917531238, guid: 0257b9de5d41fc540909ff6a5154afe3, type: 3}
+  EmptyRoomPrefab: {fileID: 8881552939917531238, guid: 05795afe1ec01d14186e255445024c52, type: 3}
+  BarrierPrefab: {fileID: 8881552939917531238, guid: 3c509dc6d0992fd40b540a9ce7de5971, type: 3}
+  SpawnRoomPrefab: {fileID: 8881552939917531238, guid: 886fa05f35b95f14797014d8bc90542d, type: 3}
+  ExitRoomPrefab: {fileID: 8881552939917531238, guid: ca0a45ce28a326a4dbda9d77955140e0, type: 3}
   npcSpawnHeight: 0.5
   npcPrefab: {fileID: 8654500302932203843, guid: 7357597efa105b343bab6bb80d530673, type: 3}
   rocketPrefab: {fileID: 1705312310137871940, guid: 3b5ee2229aa967044afc7467748c3120, type: 3}
