@@ -20,6 +20,7 @@ The Speedster notices you approaching.
 
 * [Agree to the trade]
     "Alright... bring me that bottle when ya find one."
+    ~ objective = "Use the key to unlock the exit"
     -> END
 
 * [Decline]

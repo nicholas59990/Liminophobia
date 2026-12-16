@@ -166,6 +166,9 @@ public class NPCInteractable : MonoBehaviour, IInteractable
             case Stage.FindToys:
                 if (inventoryManager.CountItem(toyName) >= toysNeeded)
                 {
+
+                    ObjectiveHUD.Instance.CompleteObjective();
+
                     StartCoroutine(Talk(toysDoneJSON, () =>
                         {
                             // Removes the five rockets from the player's inventory
@@ -207,6 +210,7 @@ public class NPCInteractable : MonoBehaviour, IInteractable
             // Check if the player has gloves
             if (inventoryManager.HasItem(glovesName))
             {
+                ObjectiveHUD.Instance.CompleteObjective();
                 StartCoroutine(Talk(petSuccessJSON, GiveReward));
             }
             else
@@ -349,27 +353,36 @@ public class NPCInteractable : MonoBehaviour, IInteractable
             case Stage.Intro:
                 StartCoroutine(Talk(inkJSON, () =>
                 {
-                    // Moves Speedster's quest to the cup finding stage
-                    stage = Stage.FindCups;
+                    // Only starts the cup quest if the player asks for help
+                    if (DialogueManager.Instance.LastChoiceIndex == 2)
+                    {
+                        // Moves Speedster's quest to the cup finding stage
+                        stage = Stage.FindCups;
 
-                    // Reveals the six cups after the introduction dialogue
-                    genManager.RevealCups();
+                        // Reveals the six cups after the introduction dialogue
+                        genManager.RevealCups();
+                    }
                 }));
                 break;
 
             case Stage.FindCups:
                 if (inventoryManager.CountItem(cupName) >= cupsNeeded)
                 {
+
+                    ObjectiveHUD.Instance.CompleteObjective();
                     StartCoroutine(Talk(cupsDoneJSON, () =>
                         {
-                            // Removes the six cups from the player's inventory
-                            inventoryManager.RemoveItem(cupName);
+                            if (DialogueManager.Instance.LastChoiceIndex == 1)
+                            {
+                                // Removes the six cups from the player's inventory
+                                inventoryManager.RemoveItem(cupName);
 
-                            // Moves the quest to the bottle finding stage
-                            stage = Stage.FindBottles;
+                                // Moves the quest to the bottle finding stage
+                                stage = Stage.FindBottles;
 
-                            // Reveals the eight bottles after Speedster receives the cups
-                            genManager.RevealBottles();
+                                // Reveals the eight bottles after Speedster receives the cups
+                                genManager.RevealBottles();
+                            }
                         }));
                 }
                 else
@@ -382,20 +395,21 @@ public class NPCInteractable : MonoBehaviour, IInteractable
             case Stage.FindBottles:
                 if (inventoryManager.CountItem(bottleName) >= bottlesNeeded)
                 {
+                    ObjectiveHUD.Instance.CompleteObjective();
                     StartCoroutine(Talk(bottlesDoneJSON, () =>
                         {
-                            // Removes the eight bottles from the player's inventory
-                            inventoryManager.RemoveItem(bottleName);
-
-                            // Moves the quest to Speedster's trade stage
-                            stage = Stage.SpeedsterTrade;
-
-                            // Gives the player the key after receiving the eight bottles
-                            GiveSpeedsterReward();
-
-                            // Reveals the separate bottle for trade only if player agreed to the trade
                             if (DialogueManager.Instance.LastChoiceIndex == 1)
                             {
+                                // Removes the eight bottles from the player's inventory
+                                inventoryManager.RemoveItem(bottleName);
+
+                                // Moves the quest to Speedster's trade stage
+                                stage = Stage.SpeedsterTrade;
+
+                                // Gives the player the key after receiving the eight bottles
+                                GiveSpeedsterReward();
+
+                                // Reveals the separate bottle for trade only if player agreed to the trade
                                 genManager.RevealTradeBottle();
                             }
                         }));
@@ -413,6 +427,7 @@ public class NPCInteractable : MonoBehaviour, IInteractable
                     // Checks whether the player has the trade bottle
                     if (inventoryManager.CountItem(tradeBottleName) >= 1)
                     {
+                        ObjectiveHUD.Instance.CompleteObjective();
                         GiveEnergyDrink();
                     }
                 }));

@@ -79,11 +79,13 @@ public class DialogueManager : MonoBehaviour
         previousTimeScale = Time.timeScale;
         Time.timeScale = 0f;
         enemy = FindFirstObjectByType<EnemyAIAnimationController>();
-        enemy.PauseEnemySound(true);
+        if (enemy != null)
+        {
+            enemy.PauseEnemySound(true);
+        }
         IsPlaying = true;
         startFrame = Time.frameCount;
         dialoguePanel.SetActive(true);
-        // useSmallChoiceText = smallChoices;
         ContinueStory();
     }
 
@@ -256,7 +258,10 @@ public class DialogueManager : MonoBehaviour
 
         IsPlaying = false;
         enemy = FindFirstObjectByType<EnemyAIAnimationController>();
-        enemy.PauseEnemySound(false);
+        if (enemy != null)
+        {
+            enemy.PauseEnemySound(false);
+        }
         Time.timeScale = previousTimeScale;
         dialoguePanel.SetActive(false);
         Cursor.lockState = CursorLockMode.Locked;

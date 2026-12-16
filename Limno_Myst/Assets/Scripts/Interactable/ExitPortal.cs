@@ -23,7 +23,7 @@ public class ExitPortal : MonoBehaviour, IInteractable
         levelPortal = GetComponent<LevelPortal>();
     }
 
-    public void Interact (PlayerInteract playerInteract)
+    public void Interact(PlayerInteract playerInteract)
     {
         // Do not interact during another dialogue
         if (DialogueManager.IsPlaying)
@@ -39,9 +39,10 @@ public class ExitPortal : MonoBehaviour, IInteractable
             {
                 DialogueManager.Instance.StartDialogue(lockedDialogue);
             }
-
             return;
         }
+
+        ObjectiveHUD.Instance.CompleteObjective();
 
         // Remove the Key (Was used to unlock portal)
         inventoryManager.RemoveItem(keyNeeded);

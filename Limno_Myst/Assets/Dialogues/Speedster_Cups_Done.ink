@@ -8,7 +8,7 @@ The Speedster notices you approaching with the cups.
 "Alright, alright. I appreciate it."
 "Could use a little more help, though."
 
-*He takes a moment and looks around.*
+He takes a moment and looks around.
 
 "I need eight bottles of booze."
 "Shouldn't be too hard to find around here... probably."

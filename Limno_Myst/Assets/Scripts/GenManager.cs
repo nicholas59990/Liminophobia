@@ -56,6 +56,17 @@ public class GenManager : MonoBehaviour
     private IEnumerator Start()
     {
         GenerateWorld();
+
+        if (SceneManager.GetActiveScene().name == "Level 1")
+        {
+            ObjectiveHUD.Instance.SetObjective("Explore Level 1");
+        }
+
+        if (SceneManager.GetActiveScene().name == "Level 2")
+        {
+            ObjectiveHUD.Instance.SetObjective("Explore Level 2");
+        }
+
         SpawnNPC(); // Spawns the NPC
         SpawnQuestObjects(); // Spawns the five lost toys in random rooms (Nebula's Quest items)
         SpawnSpeedsterCollectibles(); // Spawns the six cups & eight bottles in random rooms (Speedster's Quest items)
@@ -442,7 +453,7 @@ public class GenManager : MonoBehaviour
             availableRooms.RemoveAt(bottleIndex);
 
             // Spawns the bottle but keeps it hidden until the quest starts
-            GameObject bottle = Instantiate(bottlePrefab, bottlePosition + new Vector3(1.5f, 0.65f, 1.5f), Quaternion.identity, WorldGrid);
+            GameObject bottle = Instantiate(bottlePrefab, bottlePosition + new Vector3(1.5f, 0.91f, 1.5f), Quaternion.identity, WorldGrid);
             bottle.SetActive(false);
             spawnedBottles.Add(bottle);
         }
