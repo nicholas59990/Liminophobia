@@ -25,6 +25,10 @@ public class GenManager : MonoBehaviour
     [SerializeField] private GameObject bottlePrefab; // The prefab for the lost bottles
     [SerializeField] private GameObject tradeBottlePrefab; // The prefab for Speedster's trade
     [SerializeField] private bool spawnSpeedsterCollectibles = true; // Determines whether the cups & bottles spawn
+    [SerializeField] private GameObject glowstickPrefab; // The prefab for the lost glowsticks
+    [SerializeField] private GameObject cerealPrefab; // The prefab for the lost cereals
+    [SerializeField] private GameObject burgerPrefab; // The prefab for the lost burgers
+    [SerializeField] private bool spawnTravelerCollectibles; // Determines whether the glowsticks, cereal, & burgers spawn
     [SerializeField] private GameObject enemyModel;
     [SerializeField] private RuntimeAnimatorController enemyAnimatorController;
     [SerializeField] private AudioClip enemyIdleSound;
@@ -34,9 +38,14 @@ public class GenManager : MonoBehaviour
     [SerializeField, Min(1)] private int enemySpawnCount = 1;
     [SerializeField, Min(0f)] private float enemyMinSpawnDistance = 25f;
     [SerializeField, Min(0.01f)] private float enemyScale = 2f;
+
     private List<GameObject> spawnedRockets = new List<GameObject>(); // Stores the five rockets so they can be revealed when Nebula's quest starts
     private List<GameObject> spawnedCups = new List<GameObject>(); // Stores the six cups so they can be revealed when Speedster's quest starts
     private List<GameObject> spawnedBottles = new List<GameObject>(); // Stores the eight bottles so they can be revealed when Speedster's second quest starts
+    private List<GameObject> spawnedGlowsticks = new List<GameObject>(); // Stores the five glowsticks so they can be revealed when Traveler's first quest starts
+    private List<GameObject> spawnedCereal = new List<GameObject>(); // Stores the seven boxes of cereal so they can be revealed when Traveler's second quest starts
+    private List<GameObject> spawnedBurgers = new List<GameObject>(); // Stores the ten burgers so they can be revealed when Traveler's third quest starts
+
     private GameObject spawnedTradeBottle; // Stores the trade bottle so they can be revealed after 8 bottles are returned
     private GameObject spawnedGloves; // Stores the gloves so they can be revealed after five rockets are returned to Nebula
     private GameObject exitRoom; // Keeps track of the generated exit room
@@ -77,6 +86,7 @@ public class GenManager : MonoBehaviour
         SpawnNPC(); // Spawns the NPC
         SpawnQuestObjects(); // Spawns the five lost toys in random rooms (Nebula's Quest items)
         SpawnSpeedsterCollectibles(); // Spawns the six cups & eight bottles in random rooms (Speedster's Quest items)
+        SpawnTravelerCollectibles(); // Spawns the five glowsticks, seven boxes of cereal, & ten burgers in random rooms (Traveler's Quest items) 
         BuildRuntimeNavMesh();
         // Wait one frame so DontDestroy can remove any duplicate player first
         yield return null;
@@ -507,6 +517,81 @@ public class GenManager : MonoBehaviour
         spawnedTradeBottle.SetActive(false);
     }
 
+    // Spawns the Traveler's collectibles
+    private void SpawnTravelerCollectibles()
+    {
+        // Stops here if Traveler's collectibles should not spawn
+        if (!spawnTravelerCollectibles)
+        {
+            return;
+        }
+
+        // Creates a separate list of available room positions
+        List<Vector3> availableRooms = new List<Vector3>(generatedRoomPositions);
+
+        // Removes the spawn & exit room positions
+        availableRooms.Remove(spawnRoom.transform.position);
+        availableRooms.Remove(exitRoom.transform.position);
+
+        // Removes the NPC's room so collectibles can not spawn there
+        availableRooms.Remove(npcRoomPosition);
+
+        // Checks that there are enough rooms for Glowsticks, Cereal, & Burgers
+        if (availableRooms.Count < 22)
+        {
+            Debug.Log("Not enough available rooms to spawn quest objects");
+            return;
+        }
+
+        // Spawn five glowsticks (Each in a random room)
+        for (int i = 0; i < 5; i++)
+        {
+            // Selects a random room from the remaining positions
+            int glowStickIndex = Random.Range(0, availableRooms.Count);
+            Vector3 glowStickPosition = availableRooms[glowStickIndex];
+
+            // Removes the selected position so it can not be used again
+            availableRooms.RemoveAt(glowStickIndex);
+
+            // Spawns the glowstick but keeps it hidden until the quest starts
+            GameObject glowstick = Instantiate(glowstickPrefab, glowStickPosition + new Vector3(1.5f, 0.65f, 1.5f), Quaternion.identity, WorldGrid);
+            glowstick.SetActive(false);
+            spawnedGlowsticks.Add(glowstick);
+        }
+
+        // Spawn seven cereal boxes (Each in a random room)
+        for (int i = 0; i < 7; i++)
+        {
+            // Selects a random room from the remaining positions
+            int cerealIndex = Random.Range(0, availableRooms.Count);
+            Vector3 cerealPosition = availableRooms[cerealIndex];
+
+            // Removes the selected position so it can not be used again
+            availableRooms.RemoveAt(cerealIndex);
+
+            // Spawns the cereal but keeps it hidden until the quest starts
+            GameObject cereal = Instantiate(cerealPrefab, cerealPosition + new Vector3(1.5f, 0.91f, 1.5f), Quaternion.identity, WorldGrid);
+            cereal.SetActive(false);
+            spawnedCereal.Add(cereal);
+        }
+
+        // Spawn ten burgers (Each in a random room)
+        for (int i = 0; i < 10; i++)
+        {
+            // Selects a random room from the remaining positions
+            int burgerIndex = Random.Range(0, availableRooms.Count);
+            Vector3 burgerPosition = availableRooms[burgerIndex];
+
+            // Removes the selected position so it can not be used again
+            availableRooms.RemoveAt(burgerIndex);
+
+            // Spawns the burger but keeps it hidden until the quest starts
+            GameObject burger = Instantiate(burgerPrefab, burgerPosition + new Vector3(1.5f, 0.91f, 1.5f), Quaternion.identity, WorldGrid);
+            burger.SetActive(false);
+            spawnedBurgers.Add(burger);
+        }
+    }
+
     // Makes the cups visible when Speedster's quest starts
     public void RevealCups()
     {
@@ -531,6 +616,33 @@ public class GenManager : MonoBehaviour
         if (spawnedTradeBottle != null)
         {
             spawnedTradeBottle.SetActive(true);
+        }
+    }
+
+    // Makes the glowsticks visible when Traveler's quest starts
+    public void RevealGlowsticks()
+    {
+        foreach (GameObject glowstick in spawnedGlowsticks)
+        {
+            glowstick.SetActive(true);
+        }
+    }
+
+    // Makes the cereal visible after the player returns the five glowsticks
+    public void RevealCereal()
+    {
+        foreach (GameObject cereal in spawnedCereal)
+        {
+            cereal.SetActive(true);
+        }
+    }
+
+    // Makes the burgers visible after the player returns the seven boxes of cereal
+    public void RevealBurgers()
+    {
+        foreach(GameObject burger in spawnedBurgers)
+        {
+            burger.SetActive(true);
         }
     }
 }

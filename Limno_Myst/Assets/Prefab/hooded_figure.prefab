@@ -1,0 +1,205 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2599484438797646770
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8650801062471684062}
+  m_Layer: 0
+  m_Name: DialogueCameraPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8650801062471684062
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2599484438797646770}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
+  m_LocalPosition: {x: 0, y: 1, z: 2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5940009373469110129}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
+--- !u!1 &4017818880913862327
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5940009373469110129}
+  - component: {fileID: 1891148759459606496}
+  - component: {fileID: 4791454531328914395}
+  - component: {fileID: 6695145230899282553}
+  - component: {fileID: -2038275400284868671}
+  m_Layer: 0
+  m_Name: hooded_figure
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5940009373469110129
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4017818880913862327}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 40.9126, y: 1.35, z: 40.03549}
+  m_LocalScale: {x: 0.75, y: 0.75, z: 0.75}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8650801062471684062}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &1891148759459606496
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4017818880913862327}
+  m_Mesh: {fileID: -2430927432915415974, guid: b1181e8d4135e524384dec90ac529ffc, type: 3}
+--- !u!23 &4791454531328914395
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4017818880913862327}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: -8671761208008902824, guid: b1181e8d4135e524384dec90ac529ffc, type: 3}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &6695145230899282553
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4017818880913862327}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.0236206, y: 1.98807, z: 0.73382574}
+  m_Center: {x: 0.0015137494, y: -0.006706208, z: 0.005537331}
+--- !u!114 &-2038275400284868671
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4017818880913862327}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0493cdbd55096fd4295796ff52b55304, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCInteractable
+  inkJSON: {fileID: 4900000, guid: 3823012a6b1d9544f8379f4b09542718, type: 3}
+  inkJSONAfterKey: {fileID: 0}
+  itemNeeded: Key
+  dialogueCameraPoint: {fileID: 8650801062471684062}
+  hasQuest: 1
+  isSpeedster: 0
+  isTraveler: 1
+  toysReminderJSON: {fileID: 0}
+  toysDoneJSON: {fileID: 0}
+  petOfferJSON: {fileID: 0}
+  petSuccessJSON: {fileID: 0}
+  questDoneJSON: {fileID: 0}
+  cupsReminderJSON: {fileID: 0}
+  cupsDoneJSON: {fileID: 0}
+  bottlesReminderJSON: {fileID: 0}
+  bottlesDoneJSON: {fileID: 0}
+  speedsterTradeJSON: {fileID: 0}
+  SpeedsterDoneJSON: {fileID: 0}
+  glowsticksReminderJSON: {fileID: 4900000, guid: 1a435a802df93014eb8083b042ec6ef0, type: 3}
+  glowsticksDoneJSON: {fileID: 4900000, guid: a51bdc2812a976447b8998ba1c8e3c1f, type: 3}
+  cerealReminderJSON: {fileID: 4900000, guid: 803ebe3b48322f842b107d1435b5fe35, type: 3}
+  cerealDoneJSON: {fileID: 4900000, guid: 6507dbe91aeabb248a7f5de4f95a237a, type: 3}
+  burgersReminderJSON: {fileID: 4900000, guid: 03ad8de6f37ee4f4f94ba60a1cfa0f10, type: 3}
+  burgersDoneJSON: {fileID: 4900000, guid: c72c2dc6a4665904994c029a6a83a69e, type: 3}
+  travelerTradeJSON: {fileID: 4900000, guid: 90144f84aba3dab4cb95f6151fd80e02, type: 3}
+  travelerDoneJSON: {fileID: 4900000, guid: a61cdbea98f18f241b962ff88c7dd23a, type: 3}
+  cupName: Cup
+  cupsNeeded: 6
+  bottleName: Booze
+  bottlesNeeded: 8
+  toyName: Rocket
+  toysNeeded: 5
+  glovesName: Gloves
+  tradeBottleName: Bottle
+  glowstickName: Glowstick
+  glowsticksNeeded: 5
+  cerealName: Cereal
+  cerealNeeded: 7
+  burgerName: Burger
+  burgersNeeded: 10
+  greenBullName: GreenBull
+  bigBatteryPref: {fileID: 9220616588574056823, guid: d5feef1a6bdd2f64880d8a16252b1c74, type: 3}
+  smallBatteryPref: {fileID: 4715650510808744149, guid: 43652cb790c10f842b9ed315359b464f, type: 3}
+  energyDrinkPref: {fileID: 2504420113897430954, guid: 065e4bc935d7450468afbc7b10b34677, type: 3}
+  rewardPref: {fileID: 5373371347413460991, guid: e15a63662ac2bc54f9c5d0dac9bc72cf, type: 3}
+  petSound: {fileID: 0}

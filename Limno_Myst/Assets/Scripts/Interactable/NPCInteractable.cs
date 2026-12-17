@@ -22,6 +22,9 @@ public class NPCInteractable : MonoBehaviour, IInteractable
     // Determines whether this NPC uses Speedster's quest progression
     [SerializeField] private bool isSpeedster = false;
 
+    // Determines whether this NPC uses the Traveler's quest progression
+    [SerializeField] private bool isTraveler = false;
+
     // Talks again with fewer toys than needed (Nebula)
     [SerializeField] private TextAsset toysReminderJSON;
 
@@ -53,6 +56,30 @@ public class NPCInteractable : MonoBehaviour, IInteractable
     // Dialogue played after Speedster's quest is completed
     [SerializeField] private TextAsset SpeedsterDoneJSON;
 
+    // Dialogue played when player has not collected enough glowsticks
+    [SerializeField] private TextAsset glowsticksReminderJSON;
+
+    // Dialogue played after player has collected all glowsticks
+    [SerializeField] private TextAsset glowsticksDoneJSON;
+
+    // Dialogue played when player has not collected enough cereal
+    [SerializeField] private TextAsset cerealReminderJSON;
+
+    // Dialogue played after player has collected all cereal
+    [SerializeField] private TextAsset cerealDoneJSON;
+
+    // Dialogue played when player has not collected enough burgers
+    [SerializeField] private TextAsset burgersReminderJSON;
+
+    // Dialogue played after player has collected all burgers
+    [SerializeField] private TextAsset burgersDoneJSON;
+
+    // Traveler's one time trade dialogue
+    [SerializeField] private TextAsset travelerTradeJSON;
+
+    // Dialogue played after player has completed the trade & no more quests are left
+    [SerializeField] private TextAsset travelerDoneJSON;
+
     // Names of the collectible items in inventory
     [SerializeField] private string cupName = "Cup";
     [SerializeField] private int cupsNeeded = 6;
@@ -62,6 +89,17 @@ public class NPCInteractable : MonoBehaviour, IInteractable
     [SerializeField] private int toysNeeded = 5;
     [SerializeField] private string glovesName = "Gloves";
     [SerializeField] private string tradeBottleName = "Bottle";
+    [SerializeField] private string glowstickName = "Glowstick";
+    [SerializeField] private int glowsticksNeeded = 5;
+    [SerializeField] private string cerealName = "Cereal";
+    [SerializeField] private int cerealNeeded = 7;
+    [SerializeField] private string burgerName = "Burger";
+    [SerializeField] private int burgersNeeded = 10;
+    [SerializeField] private string greenBullName = "GreenBull";
+
+    // The Trade Item prefabs
+    [SerializeField] private GameObject bigBatteryPref;
+    [SerializeField] private GameObject smallBatteryPref;
 
     // The Trade Item prefab
     [SerializeField] private GameObject energyDrinkPref;
@@ -71,7 +109,7 @@ public class NPCInteractable : MonoBehaviour, IInteractable
     // Sound played after successfully petting Nebula
     [SerializeField] private AudioClip petSound;
 
-    // Where the quest is at (For Nebula & Speedster)
+    // Where the quest is at (For Nebula, Speedster, & Traveler)
     private enum Stage
     {
         Intro,
@@ -80,6 +118,10 @@ public class NPCInteractable : MonoBehaviour, IInteractable
         FindCups,
         FindBottles,
         SpeedsterTrade,
+        FindGlowsticks,
+        FindCereal,
+        FindBurgers,
+        TravelerTrade,
         Done,
     }
     private Stage stage = Stage.Intro;
@@ -147,6 +189,13 @@ public class NPCInteractable : MonoBehaviour, IInteractable
         if (isSpeedster)
         {
             SpeedsterQuestInteract();
+            return;
+        }
+
+        // Uses the Traveler's separate quest progression when the NPC is Traveler
+        if (isTraveler)
+        {
+            TravelerQuestInteract();
             return;
         }
 
@@ -303,6 +352,82 @@ public class NPCInteractable : MonoBehaviour, IInteractable
         }
     }
 
+    // Gives Traveler's key reward after receiving the 10 burgers
+    private void GiveTravelerReward()
+    {
+        // Put the key straight into the inventory
+        if (rewardPref != null)
+        {
+            Item reward = rewardPref.GetComponent<Item>();
+            if (reward != null)
+            {
+                int leftover = inventoryManager.AddItem(reward.itemName, reward.quantity, reward.sprite, reward.itemDescription);
+
+                // Inventory Full
+                if (leftover > 0)
+                {
+                    Instantiate(rewardPref, transform.position + transform.forward, Quaternion.identity);
+                }
+            }
+        }
+    }
+
+    // Trades One energy drink (From Level 2 NPC Trade) for 3 Big Batteries & 4 Small Batteries
+    private void HandleTravelerTrade()
+    {
+        // Only trades if the player selected the first dialogue choice
+        if (DialogueManager.Instance.LastChoiceIndex != 0)
+        {
+            return;
+        }
+
+        // Checks that the player has the GreenBull
+        if (!inventoryManager.HasItem(greenBullName))
+        {
+            return;
+        }
+
+        // Removes the GreenBull from the player's inventory
+        inventoryManager.RemoveItem(greenBullName);
+
+        // Gives the player three Big Batteries
+        if (bigBatteryPref != null)
+        {
+            Item reward = bigBatteryPref.GetComponent<Item>();
+
+            if (reward != null)
+            {
+                int leftover = inventoryManager.AddItem(reward.itemName, 3, reward.sprite, reward.itemDescription);
+
+                // Inventory Full
+                if (leftover > 0)
+                {
+                    Instantiate(bigBatteryPref, transform.position + transform.forward, Quaternion.identity);
+                }
+            }
+        }
+
+        // Gives the player four Small Batteries
+        if (smallBatteryPref != null)
+        {
+            Item reward = smallBatteryPref.GetComponent<Item>();
+
+            if (reward != null)
+            {
+                int leftover = inventoryManager.AddItem(reward.itemName, 4, reward.sprite, reward.itemDescription);
+
+                // Inventory Full
+                if (leftover > 0)
+                {
+                    Instantiate(smallBatteryPref, transform.position + transform.forward, Quaternion.identity);
+                }
+            }
+        }
+
+        // Prevents the player from trading with the Traveler again
+        stage = Stage.Done;
+    }
+
     // Trades one Bottle (Bottle_002) for a energy drink
     private void GiveEnergyDrink()
     {
@@ -442,6 +567,108 @@ public class NPCInteractable : MonoBehaviour, IInteractable
             case Stage.Done:
                 // Plays Speedster's final dialogue after the quest is completed
                 StartCoroutine(Talk(SpeedsterDoneJSON, null));
+                break;
+        }
+    }
+
+    // Handles the Traveler's separate quest progression
+    private void TravelerQuestInteract()
+    {
+        switch (stage)
+        {
+            case Stage.Intro:
+                // Completes the current exploration objective
+                ObjectiveHUD.Instance.CompleteObjective();
+
+                StartCoroutine(Talk(inkJSON, () =>
+                {
+                    // Starts the glowstick quest after the introduction
+                    stage = Stage.FindGlowsticks;
+
+                    // Reveals the five glowsticks
+                    genManager.RevealGlowsticks();
+                }));
+                break;
+
+            case Stage.FindGlowsticks:
+                if (inventoryManager.CountItem(glowstickName) >= glowsticksNeeded)
+                {
+                    ObjectiveHUD.Instance.CompleteObjective();
+
+                    StartCoroutine(Talk(glowsticksDoneJSON, () =>
+                    {
+                        // Removes the five glowsticks from inventory
+                        inventoryManager.RemoveItem(glowstickName);
+
+                        // Moves the quest to the cereal stage
+                        stage = Stage.FindCereal;
+
+                        // Reveals the seven cereal boxes
+                        genManager.RevealCereal();
+                    }));
+                }
+                else
+                {
+                    // Reminds the player to collect remaining glowsticks
+                    StartCoroutine(Talk(glowsticksReminderJSON, null));
+                }
+                break;
+
+            case Stage.FindCereal:
+                if (inventoryManager.CountItem(cerealName) >= cerealNeeded)
+                {
+                    ObjectiveHUD.Instance.CompleteObjective();
+
+                    StartCoroutine(Talk(cerealDoneJSON, () =>
+                    {
+                        // Removes the seven cereal boxes from inventory
+                        inventoryManager.RemoveItem(cerealName);
+
+                        // Moves the quest to the burger stage
+                        stage = Stage.FindBurgers;
+
+                        // Reveals the ten burgers
+                        genManager.RevealBurgers();
+                    }));
+                }
+                else
+                {
+                    // Reminds the player to collect the remaining cereal
+                    StartCoroutine(Talk(cerealReminderJSON, null));
+                }
+                break;
+
+            case Stage.FindBurgers:
+                if (inventoryManager.CountItem(burgerName) >= burgersNeeded)
+                {
+                    ObjectiveHUD.Instance.CompleteObjective();
+
+                    StartCoroutine(Talk(burgersDoneJSON, () =>
+                    {
+                        // Removes the ten burgers from inventory
+                        inventoryManager.RemoveItem(burgerName);
+
+                        // Gives the player the key after completing the quest
+                        GiveTravelerReward();
+
+                        // Moves the quest to the optional trade stage
+                        stage = Stage.TravelerTrade;
+                    }));
+                }
+                else
+                {
+                    // Reminds the player to collect the remaining burgers
+                    StartCoroutine(Talk(burgersReminderJSON, null));
+                }
+                break;
+
+            case Stage.TravelerTrade:
+                // Handles the Traveler's optional GreenBull trade
+                StartCoroutine(Talk(travelerTradeJSON, HandleTravelerTrade));
+                break;
+            case Stage.Done:
+                // Plays the Traveler's final dialogue
+                StartCoroutine(Talk(travelerDoneJSON, null));
                 break;
         }
     }
