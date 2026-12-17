@@ -6,7 +6,7 @@ public class PlayerMovement : MonoBehaviour
     [Header("Movement Settings")]
     // Normal movement speed
     [SerializeField] private float moveSpeed = 7f;
-    [SerializeField] private float mouseSensitivity = 3.0f;
+    [SerializeField] private float mouseSensitivity = 100.0f;
 
     [Header("Stamina Settings")]
     // The max amount of stamina the player can have
@@ -125,11 +125,11 @@ public class PlayerMovement : MonoBehaviour
         // Limit how far the camera can look up or down
         angle = Mathf.Clamp((angle - mouseY)*Time.timeScale, -60f, 60f);
 
-        // Rotate the camera if one has been assigned
+        /* // Rotate the camera if one has been assigned
         if (playerCamera != null)
         {
             playerCamera.localEulerAngles = new Vector3(angle, 0f, 0f);
-        }
+        } */
 
         if (IsHidden)
         {
@@ -212,6 +212,12 @@ public class PlayerMovement : MonoBehaviour
 
         // Apply movement while keeping the existing vertical velocity
         rb.linearVelocity = new Vector3(velocity.x, rb.linearVelocity.y, velocity.z);
+
+        // Rotate the camera if one has been assigned
+        if (playerCamera != null)
+        {
+            playerCamera.localEulerAngles = new Vector3(angle, 0f, 0f);
+        }
     }
 
     public void StartHiding(HideInteractable hideInteractable)
