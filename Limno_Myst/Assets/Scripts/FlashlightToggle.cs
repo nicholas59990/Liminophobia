@@ -112,6 +112,16 @@ public class FlashlightToggle : MonoBehaviour
         UpdateBatteryText();
     }
 
+    // Resets the flashlight battery to full when starting a new game
+    public void ResetBattery()
+    {
+        battery = maxBattery;
+        lightObject.enabled = false;
+        on = false;
+
+        UpdateBatteryText();
+    }
+
     // Shows the battery as a whole number percent
     private void UpdateBatteryText()
     {

@@ -167,6 +167,15 @@ public class EnemyAIAnimationController : BaseAIAnimationController
 
         if (sceneLoader != null)
         {
+
+            // Resets the flashlight battery when an enemy kills the player
+            FlashlightToggle flashlight = FindFirstObjectByType<FlashlightToggle>();
+
+            if (flashlight != null)
+            {
+                flashlight.ResetBattery();
+            }
+
             sceneLoader.LoadScene("EndScene");
         }
         // genManager.RespawnPlayer();

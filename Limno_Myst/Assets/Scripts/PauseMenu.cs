@@ -61,6 +61,9 @@ public class PauseMenu : MonoBehaviour
        Time.timeScale = 1f;
        IsPaused = false;
 
+       // Make sure audio is restored when returning to the Main Menu
+       AudioListener.pause = false;
+
        // Show the cursor for the menu
        Cursor.lockState = CursorLockMode.None;
        Cursor.visible = true;

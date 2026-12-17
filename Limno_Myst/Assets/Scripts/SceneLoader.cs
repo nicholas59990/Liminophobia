@@ -18,6 +18,20 @@ public class SceneLoader : MonoBehaviour
             prevLev = SceneManager.GetActiveScene().name;
         }
 
+        // Clean up when returning to Main Menu
+        if (sceneName == "StartMenu")
+        {
+            // Restore normal gameplay & audio
+            Time.timeScale = 1f;
+            AudioListener.pause = false;
+
+            // Destroy persistent objects so a fresh game can spawn a new player
+            foreach (DontDestroy obj in FindObjectsByType<DontDestroy>(FindObjectsSortMode.None))
+            {
+                Destroy(obj.gameObject);
+            }
+        }
+
         if (sceneName != "StartMenu" && sceneName != "EndScene")
         {
             Cursor.lockState = CursorLockMode.Locked;

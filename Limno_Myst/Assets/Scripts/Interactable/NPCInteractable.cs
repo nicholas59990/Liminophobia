@@ -459,18 +459,15 @@ public class NPCInteractable : MonoBehaviour, IInteractable
     {
         Debug.Log("Player petted without gloves");
 
+        // Reset flashlight battery when Nebula kills the player
+        ResetPlayerBattery();
+
         SceneLoader sceneLoader = FindFirstObjectByType<SceneLoader>();
 
         if (sceneLoader != null)
         {
             sceneLoader.LoadScene("EndScene");
         }
-
-        // // Respawn the player at the spawn room
-        // if (genManager != null)
-        // {
-        //     genManager.RespawnPlayer();
-        // }
     }
 
     // Handles Speedster's separate quest progression
@@ -670,6 +667,17 @@ public class NPCInteractable : MonoBehaviour, IInteractable
                 // Plays the Traveler's final dialogue
                 StartCoroutine(Talk(travelerDoneJSON, null));
                 break;
+        }
+    }
+
+    // Resets the persistent player's flashlight battery after death
+    public void ResetPlayerBattery()
+    {
+        FlashlightToggle flashlight = FindFirstObjectByType<FlashlightToggle>();
+
+        if (flashlight != null)
+        {
+            flashlight.ResetBattery();
         }
     }
 }
