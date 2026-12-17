@@ -1,13 +1,12 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class EnemyAIAnimationController : BaseAIAnimationController
 {
-    [SerializeField] private string idleAnimationState = "Base Layer.BoneWalker_Rig|Idle";
-    [SerializeField] private string patrolAnimationState = "Base Layer.BoneWalker_Rig|Walk";
-    [SerializeField] private string chaseAnimationState = "Base Layer.BoneWalker_Rig|Run";
-    [SerializeField] private string attackAnimationState = "Base Layer.BoneWalker_Rig|Attack";
-    [SerializeField] private string fallbackAnimationState = "Base Layer.Idle";
+    [SerializeField] private List<AIAnimationStateMapping> animationStateMappings = new List<AIAnimationStateMapping>();
     [SerializeField, Min(0f)] private float attackHitDelay = 1f;
+    private readonly HashSet<StateTypes> reportedMissingMappings = new HashSet<StateTypes>();
+    private readonly HashSet<StateTypes> reportedInvalidMappings = new HashSet<StateTypes>();
     private AudioSource stateSoundSource;
     private AudioClip idleSound;
     private AudioClip chaseSound;
@@ -110,17 +109,51 @@ public class EnemyAIAnimationController : BaseAIAnimationController
         switch (state)
         {
             case StateTypes.Idle:
-                PlayState(idleAnimationState, fallbackAnimationState);
-                break;
             case StateTypes.Patrol:
-                PlayState(patrolAnimationState, fallbackAnimationState);
-                break;
             case StateTypes.Chase:
-                PlayState(chaseAnimationState, fallbackAnimationState);
+                PlayMappedState(state);
                 break;
             case StateTypes.Attack:
                 PlayAttack();
                 break;
+        }
+    }
+
+    public void ConfigureAnimationStates(IList<AIAnimationStateMapping> mappings)
+    {
+        animationStateMappings = mappings == null
+            ? new List<AIAnimationStateMapping>()
+            : new List<AIAnimationStateMapping>(mappings);
+        reportedMissingMappings.Clear();
+        reportedInvalidMappings.Clear();
+    }
+
+    private void PlayMappedState(StateTypes state)
+    {
+        for (int i = 0; i < animationStateMappings.Count; i++)
+        {
+            AIAnimationStateMapping mapping = animationStateMappings[i];
+            if (mapping.state != state)
+            {
+                continue;
+            }
+
+            if (string.IsNullOrWhiteSpace(mapping.animatorStatePath) || !PlayState(mapping.animatorStatePath))
+            {
+                if (reportedInvalidMappings.Add(state))
+                {
+                    Debug.LogWarning(
+                        "No valid Animator state path is configured for AI state " + state + ".",
+                        this);
+                }
+            }
+
+            return;
+        }
+
+        if (reportedMissingMappings.Add(state))
+        {
+            Debug.LogWarning("No Animator state mapping is configured for AI state " + state + ".", this);
         }
     }
 
@@ -138,7 +171,7 @@ public class EnemyAIAnimationController : BaseAIAnimationController
 
     public void PlayAttack()
     {
-        PlayState(attackAnimationState, fallbackAnimationState);
+        PlayMappedState(StateTypes.Attack);
         CancelInvoke(nameof(TryHitPlayer));
         Invoke(nameof(TryHitPlayer), attackHitDelay);
     }

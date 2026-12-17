@@ -1833,11 +1833,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAIAnimationController
   animator: {fileID: 0}
-  idleAnimationState: Base Layer.idle1
-  patrolAnimationState: Base Layer.walk2
-  chaseAnimationState: Base Layer.run1
-  attackAnimationState: Base Layer.attack1
-  fallbackAnimationState: Base Layer.idle1
+  animationStateMappings:
+  - state: 0
+    animatorStatePath: Base Layer.idle1
+  - state: 1
+    animatorStatePath: Base Layer.walk2
+  - state: 2
+    animatorStatePath: Base Layer.run1
+  - state: 3
+    animatorStatePath: Base Layer.attack1
   attackHitDelay: 1
 --- !u!1 &3490026887102114922
 GameObject:

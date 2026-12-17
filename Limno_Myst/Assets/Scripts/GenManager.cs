@@ -31,6 +31,7 @@ public class GenManager : MonoBehaviour
     [SerializeField] private bool spawnTravelerCollectibles; // Determines whether the glowsticks, cereal, & burgers spawn
     [SerializeField] private GameObject enemyModel;
     [SerializeField] private RuntimeAnimatorController enemyAnimatorController;
+    [SerializeField] private List<AIAnimationStateMapping> enemyAnimationStateMappings = new List<AIAnimationStateMapping>();
     [SerializeField] private AudioClip enemyIdleSound;
     [SerializeField] private AudioClip enemyChaseSound;
     [SerializeField, Min(1f)] private float enemyIdleSoundMinInterval = 12f;
@@ -336,6 +337,10 @@ public class GenManager : MonoBehaviour
         if (animationController == null)
         {
             animationController = enemy.AddComponent<EnemyAIAnimationController>();
+        }
+        if (enemyAnimationStateMappings.Count > 0)
+        {
+            animationController.ConfigureAnimationStates(enemyAnimationStateMappings);
         }
         animationController.ConfigureStateSounds(
             enemyIdleSound,

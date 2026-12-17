@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: d02fe624017420d41aacef811b2169a1
+guid: 5ad8a1f8b9fc9e4408349892073fc25f
 ModelImporter:
   serializedVersion: 24501
   internalIDToNameTable: []
@@ -13,17 +13,17 @@ ModelImporter:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: albedo
-    second: {fileID: 2800000, guid: d13baacd5d09bcc479f838c885db689a, type: 3}
+    second: {fileID: 2800000, guid: b78076498ccc8fe4caa7c524c67c2692, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: metallic
-    second: {fileID: 2800000, guid: 0a7377e02ce1b6241b615aea61ab7dfd, type: 3}
+    second: {fileID: 2800000, guid: 89ff553f6d54d9b4da3c3e6ba069ea7f, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: roughness
-    second: {fileID: 2800000, guid: b03e2721f1c195441928eb2bbfbcaa03, type: 3}
+    second: {fileID: 2800000, guid: 4369dce637c17d54ba5ee0234b2c8428, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0

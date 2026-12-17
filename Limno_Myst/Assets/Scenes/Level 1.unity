@@ -358,6 +358,15 @@ MonoBehaviour:
   spawnSpeedsterCollectibles: 0
   enemyModel: {fileID: 919132149155446097, guid: 3064810ce5ab16f4699920aeaea9abca, type: 3}
   enemyAnimatorController: {fileID: 9100000, guid: 6f27627489988904389e3c15a8b4a8b8, type: 2}
+  enemyAnimationStateMappings:
+  - state: 0
+    animatorStatePath: Base Layer.BoneWalker_Rig|Idle
+  - state: 1
+    animatorStatePath: Base Layer.BoneWalker_Rig|Walk
+  - state: 2
+    animatorStatePath: Base Layer.BoneWalker_Rig|Run
+  - state: 3
+    animatorStatePath: Base Layer.BoneWalker_Rig|Attack
   enemyIdleSound: {fileID: 8300000, guid: e5da1b5cd1ac15c48b4218a22ef152df, type: 3}
   enemyChaseSound: {fileID: 8300000, guid: b7c1adc715086e24f856831971720e05, type: 3}
   enemyIdleSoundMinInterval: 12

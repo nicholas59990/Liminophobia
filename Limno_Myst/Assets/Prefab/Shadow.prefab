@@ -131,11 +131,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAIAnimationController
   animator: {fileID: 8668888937182479677}
-  idleAnimationState: Base Layer.Shadow_Idle
-  patrolAnimationState: Base Layer.Shadow_Idle
-  chaseAnimationState: Base Layer.Shadow_Idle
-  attackAnimationState: Base Layer.Shadow_Idle
-  fallbackAnimationState: Base Layer.Shadow_Idle
+  animationStateMappings:
+  - state: 0
+    animatorStatePath: Base Layer.Shadow_Idle
+  - state: 1
+    animatorStatePath: Base Layer.Shadow_Idle
+  - state: 2
+    animatorStatePath: Base Layer.Shadow_Idle
+  - state: 3
+    animatorStatePath: Base Layer.Shadow_Idle
   attackHitDelay: 1
 --- !u!195 &7512546903072394102
 NavMeshAgent:

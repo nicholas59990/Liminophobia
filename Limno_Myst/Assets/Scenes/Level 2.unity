@@ -351,7 +351,7 @@ MonoBehaviour:
   - {fileID: 8881552939917531238, guid: 66f2ce9804cb43f40810e8fb1651c10f, type: 3}
   LightPrefabs:
   - {fileID: 8881552939917531238, guid: 04e1687e869915649a27c4982031622e, type: 3}
-  mapSize: 64
+  mapSize: 81
   EmptyRoomPrefab: {fileID: 8881552939917531238, guid: 05795afe1ec01d14186e255445024c52, type: 3}
   BarrierPrefab: {fileID: 8881552939917531238, guid: 3c509dc6d0992fd40b540a9ce7de5971, type: 3}
   SpawnRoomPrefab: {fileID: 8881552939917531238, guid: 886fa05f35b95f14797014d8bc90542d, type: 3}
@@ -365,8 +365,13 @@ MonoBehaviour:
   bottlePrefab: {fileID: 585687668882496694, guid: c22c07689e188b44cb9801c361d3d8b1, type: 3}
   tradeBottlePrefab: {fileID: 2401352427369302715, guid: d4491ef6a3280df47808f7ea607a9d47, type: 3}
   spawnSpeedsterCollectibles: 1
+  glowstickPrefab: {fileID: 0}
+  cerealPrefab: {fileID: 0}
+  burgerPrefab: {fileID: 0}
+  spawnTravelerCollectibles: 0
   enemyModel: {fileID: 3490026887102114920, guid: e0a2ae8d8ae1c1f4b83e337da0b6f6b4, type: 3}
   enemyAnimatorController: {fileID: 9100000, guid: f6482d4ee17f77042b91e0a421b67d08, type: 2}
+  enemyAnimationStateMappings: []
   enemyIdleSound: {fileID: 8300000, guid: 25d1468254d5a4e4fa421d3bc610293e, type: 3}
   enemyChaseSound: {fileID: 8300000, guid: 204bb6a8b8bba3c47bb327ae5bea117e, type: 3}
   enemyIdleSoundMinInterval: 12

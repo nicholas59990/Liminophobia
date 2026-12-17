@@ -351,7 +351,7 @@ MonoBehaviour:
   - {fileID: 8881552939917531238, guid: 39f93b246569f734b82e35c66ddfe44a, type: 3}
   LightPrefabs:
   - {fileID: 8881552939917531238, guid: 9dc35b9673a74d64f9a7c06d94261ef7, type: 3}
-  mapSize: 64
+  mapSize: 81
   EmptyRoomPrefab: {fileID: 8881552939917531238, guid: 5c9d6edc7ea143547bb6d5f25925d00e, type: 3}
   BarrierPrefab: {fileID: 8881552939917531238, guid: fb5922043f3d6fa4d80d1b7b28b83136, type: 3}
   SpawnRoomPrefab: {fileID: 8881552939917531238, guid: bd7db7e722e442140a496619a462890d, type: 3}
@@ -369,8 +369,17 @@ MonoBehaviour:
   cerealPrefab: {fileID: 6720321483425807919, guid: 81516bee7315d2d42a50fe9299f89c2e, type: 3}
   burgerPrefab: {fileID: 8482625141604291738, guid: aa194bbc76e171e439ef075e7b4add7a, type: 3}
   spawnTravelerCollectibles: 1
-  enemyModel: {fileID: 5781951228062468912, guid: 820a40d5030e47847a7800a2b86e36a6, type: 3}
-  enemyAnimatorController: {fileID: 9100000, guid: 03f4829107f9c8240837496fe62bb8fa, type: 2}
+  enemyModel: {fileID: 919132149155446097, guid: 5ad8a1f8b9fc9e4408349892073fc25f, type: 3}
+  enemyAnimatorController: {fileID: 9100000, guid: 32a0806cec09d114f8a4ed96a16fac0d, type: 2}
+  enemyAnimationStateMappings:
+  - state: 0
+    animatorStatePath: Base Layer.rig|Idle
+  - state: 1
+    animatorStatePath: Base Layer.rig|Walk
+  - state: 2
+    animatorStatePath: Base Layer.rig|Run
+  - state: 3
+    animatorStatePath: Base Layer.rig|Attack
   enemyIdleSound: {fileID: 8300000, guid: d4498a1d9e060884ab660ded5db49a8b, type: 3}
   enemyChaseSound: {fileID: 8300000, guid: 245177a7ef69a4f4c88aa0b211292683, type: 3}
   enemyIdleSoundMinInterval: 12

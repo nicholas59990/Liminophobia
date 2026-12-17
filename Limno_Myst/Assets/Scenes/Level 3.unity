@@ -351,7 +351,7 @@ MonoBehaviour:
   - {fileID: 8881552939917531238, guid: 100d1f4a6b726d442b8d3cf036ba5913, type: 3}
   LightPrefabs:
   - {fileID: 8881552939917531238, guid: 1c825691a7ed1134c97553c192c29247, type: 3}
-  mapSize: 64
+  mapSize: 100
   EmptyRoomPrefab: {fileID: 8881552939917531238, guid: f87878cca0f3ebb47802cd435e0438ae, type: 3}
   BarrierPrefab: {fileID: 8881552939917531238, guid: 235c1351aa85eee4d92af9209d55c476, type: 3}
   SpawnRoomPrefab: {fileID: 8881552939917531238, guid: a317341b94290b848b478caf14fda67a, type: 3}
@@ -371,6 +371,7 @@ MonoBehaviour:
   spawnTravelerCollectibles: 1
   enemyModel: {fileID: 5781951228062468912, guid: 820a40d5030e47847a7800a2b86e36a6, type: 3}
   enemyAnimatorController: {fileID: 9100000, guid: 03f4829107f9c8240837496fe62bb8fa, type: 2}
+  enemyAnimationStateMappings: []
   enemyIdleSound: {fileID: 8300000, guid: fdcbb74979085f5469c259dad94185a7, type: 3}
   enemyChaseSound: {fileID: 8300000, guid: a2d02e1cff6148c49941ee554dcee6d1, type: 3}
   enemyIdleSoundMinInterval: 12
