@@ -223,14 +223,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6974945426572879479, guid: 116748c647acecc4b899ba279b0777fe, type: 3}
-      propertyPath: itemSOs.Array.size
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 6974945426572879479, guid: 116748c647acecc4b899ba279b0777fe, type: 3}
-      propertyPath: 'itemSOs.Array.data[7]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 9b790570d5b0793419aa09cf43be6a9b, type: 2}
     - target: {fileID: 7310557043469302122, guid: 116748c647acecc4b899ba279b0777fe, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -351,13 +343,13 @@ MonoBehaviour:
   - {fileID: 8881552939917531238, guid: 39f93b246569f734b82e35c66ddfe44a, type: 3}
   LightPrefabs:
   - {fileID: 8881552939917531238, guid: 9dc35b9673a74d64f9a7c06d94261ef7, type: 3}
-  mapSize: 81
+  mapSize: 64
   EmptyRoomPrefab: {fileID: 8881552939917531238, guid: 5c9d6edc7ea143547bb6d5f25925d00e, type: 3}
   BarrierPrefab: {fileID: 8881552939917531238, guid: fb5922043f3d6fa4d80d1b7b28b83136, type: 3}
   SpawnRoomPrefab: {fileID: 8881552939917531238, guid: bd7db7e722e442140a496619a462890d, type: 3}
   ExitRoomPrefab: {fileID: 8881552939917531238, guid: 9c1540abfc06b534a8bf33de8cab9d75, type: 3}
-  npcSpawnHeight: 1.35
-  npcPrefab: {fileID: 4017818880913862327, guid: f6fbba90f5ae30742aa9e20f8a1f2636, type: 3}
+  npcSpawnHeight: 0.6
+  npcPrefab: {fileID: 297220055436714828, guid: 31d217d77fa59d94282d33d6eefeeef5, type: 3}
   rocketPrefab: {fileID: 1705312310137871940, guid: 3b5ee2229aa967044afc7467748c3120, type: 3}
   glovesPrefab: {fileID: 1482242407212323299, guid: f8c0debc4b18dba4ab09c92c8105ea15, type: 3}
   spawnNebulaCollectibles: 0
@@ -368,8 +360,13 @@ MonoBehaviour:
   glowstickPrefab: {fileID: 1752407777254797053, guid: 417b0be6d76e0494797c28a6ed8063f2, type: 3}
   cerealPrefab: {fileID: 6720321483425807919, guid: 81516bee7315d2d42a50fe9299f89c2e, type: 3}
   burgerPrefab: {fileID: 8482625141604291738, guid: aa194bbc76e171e439ef075e7b4add7a, type: 3}
-  spawnTravelerCollectibles: 1
-  enemyModel: {fileID: 919132149155446097, guid: 5ad8a1f8b9fc9e4408349892073fc25f, type: 3}
+  spawnTravelerCollectibles: 0
+  barPrefab: {fileID: 1989750905162660600, guid: 41e4f0bf5770f0b4894f8058e467cd94, type: 3}
+  croissantPrefab: {fileID: 109882609642843039, guid: c5021df5b5be1cd4ca57333d6163c287, type: 3}
+  sandwichPrefab: {fileID: 8031364583212898986, guid: e37ad1f6b709a9046b15ad9a2b1d5ad7, type: 3}
+  popsiclePrefab: {fileID: 2326708697759216690, guid: 90461cd3a45f86844bc7b5c190a397c0, type: 3}
+  spawnServerCollectibles: 1
+  enemyModel: {fileID: 2159484341713042284, guid: 5e3365244814664489730363c9a74c16, type: 3}
   enemyAnimatorController: {fileID: 9100000, guid: 32a0806cec09d114f8a4ed96a16fac0d, type: 2}
   enemyAnimationStateMappings:
   - state: 0
@@ -380,13 +377,13 @@ MonoBehaviour:
     animatorStatePath: Base Layer.rig|Run
   - state: 3
     animatorStatePath: Base Layer.rig|Attack
-  enemyIdleSound: {fileID: 8300000, guid: d4498a1d9e060884ab660ded5db49a8b, type: 3}
+  enemyIdleSound: {fileID: 8300000, guid: e940af5206ac78640a6a911396ea0baa, type: 3}
   enemyChaseSound: {fileID: 8300000, guid: 245177a7ef69a4f4c88aa0b211292683, type: 3}
   enemyIdleSoundMinInterval: 12
   enemyIdleSoundMaxInterval: 24
   enemySpawnCount: 1
   enemyMinSpawnDistance: 25
-  enemyScale: 0.5
+  enemyScale: 1.5
   GeneratedRooms: []
   mapEmptiness: 16
   mapBrightness: 16

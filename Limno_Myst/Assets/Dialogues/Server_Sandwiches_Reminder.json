@@ -1,0 +1,1 @@
+﻿{"inkVersion":21,"root":[["^\"The terminal emits a warning tone.\"","\n","^\"SUPPLY REQUEST 03: INCOMPLETE.\"","\n","^\"REQUIRED ITEMS: 10 SANDWICHES.\"","\n","^\"CONTINUE SEARCHING.\"","\n","end",["done",{"#f":5,"#n":"g-0"}],null],"done",{"global decl":["ev","str","^","/str",{"VAR=":"objective"},"/ev","end",null],"#f":1}],"listDefs":{}}

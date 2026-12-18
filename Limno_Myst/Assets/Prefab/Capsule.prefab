@@ -1159,7 +1159,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7207271135159269407, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
       propertyPath: itemSOs.Array.size
-      value: 7
+      value: 14
       objectReference: {fileID: 0}
     - target: {fileID: 7207271135159269407, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
       propertyPath: 'itemSOs.Array.data[3]'
@@ -1177,6 +1177,34 @@ PrefabInstance:
       propertyPath: 'itemSOs.Array.data[6]'
       value: 
       objectReference: {fileID: 11400000, guid: 3dbf8c2914134084199d6ff4a35a09cc, type: 2}
+    - target: {fileID: 7207271135159269407, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: 'itemSOs.Array.data[7]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 9b790570d5b0793419aa09cf43be6a9b, type: 2}
+    - target: {fileID: 7207271135159269407, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: 'itemSOs.Array.data[8]'
+      value: 
+      objectReference: {fileID: 11400000, guid: d0b27e37b85542549bc88983cb15cee4, type: 2}
+    - target: {fileID: 7207271135159269407, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: 'itemSOs.Array.data[9]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 5c6b42718e57b9c4785f3e193f9145a3, type: 2}
+    - target: {fileID: 7207271135159269407, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: 'itemSOs.Array.data[10]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 87b6376152f772446b027d04562d97bd, type: 2}
+    - target: {fileID: 7207271135159269407, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: 'itemSOs.Array.data[11]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 08b91787385eadc4681bf2bd580ea6ba, type: 2}
+    - target: {fileID: 7207271135159269407, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: 'itemSOs.Array.data[12]'
+      value: 
+      objectReference: {fileID: 11400000, guid: a42b473b5724d0a4da7ee3f954bb3090, type: 2}
+    - target: {fileID: 7207271135159269407, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
+      propertyPath: 'itemSOs.Array.data[13]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 2d3070790fbe9d340bf086199f123d42, type: 2}
     - target: {fileID: 7373783142378649238, guid: c75ff2f9d175fcd42875c765fc40193a, type: 3}
       propertyPath: m_Pivot.x
       value: 0

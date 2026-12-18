@@ -15,7 +15,6 @@ public class GenManager : MonoBehaviour
     [SerializeField] private GameObject EmptyRoomPrefab; // The prefab for an empty room, used to fill in gaps in the grid
     [SerializeField] private GameObject BarrierPrefab; // The prefab for a barrier, used to block off areas of the grid
     [SerializeField] private GameObject SpawnRoomPrefab, ExitRoomPrefab; // The prefabs for the spawn and exit rooms, used to place them in the grid
-    // [SerializeField] private GameObject PlayerObject;
     [SerializeField] private float npcSpawnHeight = 0.5f; // Spawn height for NPC not to clip through floor
     [SerializeField] private GameObject npcPrefab; // The prefab for Npc
     [SerializeField] private GameObject rocketPrefab; // The prefab for the lost toy rockets
@@ -29,6 +28,11 @@ public class GenManager : MonoBehaviour
     [SerializeField] private GameObject cerealPrefab; // The prefab for the lost cereals
     [SerializeField] private GameObject burgerPrefab; // The prefab for the lost burgers
     [SerializeField] private bool spawnTravelerCollectibles; // Determines whether the glowsticks, cereal, & burgers spawn
+    [SerializeField] private GameObject barPrefab; // The prefab for the five bars
+    [SerializeField] private GameObject croissantPrefab; // The prefab for the seven croissants
+    [SerializeField] private GameObject sandwichPrefab; // The prefab for the ten sandwiches
+    [SerializeField] private GameObject popsiclePrefab; // The prefab for the ten popsicles
+    [SerializeField] private bool spawnServerCollectibles; // Determines whether the bar, croissant, sandwich, & popsicle spawn
     [SerializeField] private GameObject enemyModel;
     [SerializeField] private RuntimeAnimatorController enemyAnimatorController;
     [SerializeField] private List<AIAnimationStateMapping> enemyAnimationStateMappings = new List<AIAnimationStateMapping>();
@@ -46,6 +50,10 @@ public class GenManager : MonoBehaviour
     private List<GameObject> spawnedGlowsticks = new List<GameObject>(); // Stores the five glowsticks so they can be revealed when Traveler's first quest starts
     private List<GameObject> spawnedCereal = new List<GameObject>(); // Stores the seven boxes of cereal so they can be revealed when Traveler's second quest starts
     private List<GameObject> spawnedBurgers = new List<GameObject>(); // Stores the ten burgers so they can be revealed when Traveler's third quest starts
+    private List<GameObject> spawnedBars = new List<GameObject>(); // Stores the five bars so they can be revealed when Server's quest starts
+    private List<GameObject> spawnedCroissants = new List<GameObject>(); // Stores the seven croissants so they can be revealed when Server's second quest starts
+    private List<GameObject> spawnedSandwiches = new List<GameObject>(); // Stores the ten sandwiches so they can be revealed when Server's third quest starts
+    private List<GameObject> spawnedPopsicles = new List<GameObject>(); // Stores the ten popsicles so they can be revealed when Server's fourth quest starts
 
     private GameObject spawnedTradeBottle; // Stores the trade bottle so they can be revealed after 8 bottles are returned
     private GameObject spawnedGloves; // Stores the gloves so they can be revealed after five rockets are returned to Nebula
@@ -84,10 +92,17 @@ public class GenManager : MonoBehaviour
             ObjectiveHUD.Instance.SetObjective("Explore Level 3");
         }
 
+        if (SceneManager.GetActiveScene().name == "Level 4")
+        {
+            ObjectiveHUD.Instance.SetObjective("Explore Level 4");
+        }
+
         SpawnNPC(); // Spawns the NPC
         SpawnQuestObjects(); // Spawns the five lost toys in random rooms (Nebula's Quest items)
         SpawnSpeedsterCollectibles(); // Spawns the six cups & eight bottles in random rooms (Speedster's Quest items)
-        SpawnTravelerCollectibles(); // Spawns the five glowsticks, seven boxes of cereal, & ten burgers in random rooms (Traveler's Quest items) 
+        SpawnTravelerCollectibles(); // Spawns the five glowsticks, seven boxes of cereal, & ten burgers in random rooms (Traveler's Quest items)
+        SpawnServerCollectibles(); // Spawns the five bars, seven croissants, ten sandwiches, & ten popsicles in random rooms (Server's Quest)
+
         BuildRuntimeNavMesh();
         // Wait one frame so DontDestroy can remove any duplicate player first
         yield return null;
@@ -597,6 +612,97 @@ public class GenManager : MonoBehaviour
         }
     }
 
+    // Spawns the Server's collectibles in random rooms
+    private void SpawnServerCollectibles()
+    {
+        // Stops here if Server's collectibles should not spawn
+        if (!spawnServerCollectibles)
+        {
+            return;
+        }
+
+        // Creates a separate list of available room positions
+        List<Vector3> availableRooms = new List<Vector3>(generatedRoomPositions);
+
+        // Removes the spawn & exit room positions
+        availableRooms.Remove(spawnRoom.transform.position);
+        availableRooms.Remove(exitRoom.transform.position);
+
+        // Removes the NPC's room so collectibles can not spawn there
+        availableRooms.Remove(npcRoomPosition);
+
+        // Checks that there are enough rooms for Glowsticks, Cereal, & Burgers
+        if (availableRooms.Count < 32)
+        {
+            Debug.Log("Not enough available rooms to spawn quest objects");
+            return;
+        }
+
+        // Spawn five bars (Each in a random room)
+        for (int i = 0; i < 5; i++)
+        {
+            // Selects a random room from the remaining positions
+            int barIndex = Random.Range(0, availableRooms.Count);
+            Vector3 barPosition = availableRooms[barIndex];
+
+            // Removes the selected position so it can not be used again
+            availableRooms.RemoveAt(barIndex);
+
+            // Spawns the bars but keeps it hidden until the quest starts
+            GameObject bar = Instantiate(barPrefab, barPosition + new Vector3(1.5f, 0.65f, 1.5f), Quaternion.identity, WorldGrid);
+            bar.SetActive(false);
+            spawnedBars.Add(bar);
+        }
+
+        // Spawn seven croissants (Each in a random room)
+        for (int i = 0; i < 7; i++)
+        {
+            // Selects a random room from the remaining positions
+            int croissantIndex = Random.Range(0, availableRooms.Count);
+            Vector3 croissantPosition = availableRooms[croissantIndex];
+
+            // Removes the selected position so it can not be used again
+            availableRooms.RemoveAt(croissantIndex);
+
+            // Spawns the croissant but keeps it hidden until the quest starts
+            GameObject croissant = Instantiate(croissantPrefab, croissantPosition + new Vector3(1.5f, 0.58f, 1.5f), Quaternion.identity, WorldGrid);
+            croissant.SetActive(false);
+            spawnedCroissants.Add(croissant);
+        }
+
+        // Spawn ten sandwich (Each in a random room)
+        for (int i = 0; i < 10; i++)
+        {
+            // Selects a random room from the remaining positions
+            int sandwichIndex = Random.Range(0, availableRooms.Count);
+            Vector3 sandwichPosition = availableRooms[sandwichIndex];
+
+            // Removes the selected position so it can not be used again
+            availableRooms.RemoveAt(sandwichIndex);
+
+            // Spawns the sandwich but keeps it hidden until the quest starts
+            GameObject sandwich = Instantiate(sandwichPrefab, sandwichPosition + new Vector3(1.5f, 0.6f, 1.5f), Quaternion.identity, WorldGrid);
+            sandwich.SetActive(false);
+            spawnedSandwiches.Add(sandwich);
+        }
+
+         // Spawn ten popsicle (Each in a random room)
+        for (int i = 0; i < 10; i++)
+        {
+            // Selects a random room from the remaining positions
+            int popsicleIndex = Random.Range(0, availableRooms.Count);
+            Vector3 popsiclePosition = availableRooms[popsicleIndex];
+
+            // Removes the selected position so it can not be used again
+            availableRooms.RemoveAt(popsicleIndex);
+
+            // Spawns the popsicle but keeps it hidden until the quest starts
+            GameObject popsicle = Instantiate(popsiclePrefab, popsiclePosition + new Vector3(1.5f, 0.71f, 1.5f), Quaternion.identity, WorldGrid);
+            popsicle.SetActive(false);
+            spawnedPopsicles.Add(popsicle);
+        }
+    }
+
     // Makes the cups visible when Speedster's quest starts
     public void RevealCups()
     {
@@ -645,9 +751,45 @@ public class GenManager : MonoBehaviour
     // Makes the burgers visible after the player returns the seven boxes of cereal
     public void RevealBurgers()
     {
-        foreach(GameObject burger in spawnedBurgers)
+        foreach (GameObject burger in spawnedBurgers)
         {
             burger.SetActive(true);
+        }
+    }
+
+    // Makes the bars visible when Server's quest starts
+    public void RevealBars()
+    {
+        foreach (GameObject bar in spawnedBars)
+        {
+            bar.SetActive(true);
+        }
+    }
+
+    // Makes the croissants visible after the player returns the five bars
+    public void RevealCroissants()
+    {
+        foreach (GameObject croissant in spawnedCroissants)
+        {
+            croissant.SetActive(true);
+        }
+    }
+
+    // Makes the sandwiches visible after the player returns the seven croissants
+    public void RevealSandwiches()
+    {
+        foreach (GameObject sandwich in spawnedSandwiches)
+        {
+            sandwich.SetActive(true);
+        }
+    }
+
+    // Makes the popsicles visible after the player returns the ten sandwiches
+    public void RevealPopsicles()
+    {
+        foreach (GameObject popsicle in spawnedPopsicles)
+        {
+            popsicle.SetActive(true);
         }
     }
 }

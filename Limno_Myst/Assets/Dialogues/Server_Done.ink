@@ -1,0 +1,8 @@
+﻿VAR objective = ""
+
+"The terminal displays its final status."
+
+"SYSTEM STATUS: OPERATIONAL."
+"ALL SUPPLY REQUESTS HAVE BEEN COMPLETED."
+"NO FURTHER ITEMS REQUIRED."
+-> END

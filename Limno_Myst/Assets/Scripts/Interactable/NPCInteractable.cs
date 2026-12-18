@@ -25,6 +25,9 @@ public class NPCInteractable : MonoBehaviour, IInteractable
     // Determines whether this NPC uses the Traveler's quest progression
     [SerializeField] private bool isTraveler = false;
 
+    // Determines whether this NPC uses the Level 4 Server interaction
+    [SerializeField] private bool isServer = false;
+
     // Talks again with fewer toys than needed (Nebula)
     [SerializeField] private TextAsset toysReminderJSON;
 
@@ -80,6 +83,33 @@ public class NPCInteractable : MonoBehaviour, IInteractable
     // Dialogue played after player has completed the trade & no more quests are left
     [SerializeField] private TextAsset travelerDoneJSON;
 
+    // Dialogue played when the player has not collected enough bars
+    [SerializeField] private TextAsset barsReminderJSON;
+
+    // Dialogue player after the player collects all five bars
+    [SerializeField] private TextAsset barsDoneJSON;
+
+    // Dialogue played when the player has not collected enough croissants
+    [SerializeField] private TextAsset croissantsReminderJSON;
+
+    // Dialogue played after the player collects all seven croissants
+    [SerializeField] private TextAsset croissantsDoneJSON;
+
+    // Dialogue played when the player has not collected enough sandwiches
+    [SerializeField] private TextAsset sandwichesReminderJSON;
+
+    // Dialogue played after the player collects all ten sandwiches
+    [SerializeField] private TextAsset sandwichesDoneJSON;
+
+    // Dialogue played when the player has not collected enough popsicles
+    [SerializeField] private TextAsset popsiclesReminderJSON;
+
+    // Dialogue played after the player collects all ten popsicles
+    [SerializeField] private TextAsset popsiclesDoneJSON;
+
+    // Dialogue played after Server's quest is completed
+    [SerializeField] private TextAsset serverDoneJSON;
+
     // Names of the collectible items in inventory
     [SerializeField] private string cupName = "Cup";
     [SerializeField] private int cupsNeeded = 6;
@@ -96,6 +126,15 @@ public class NPCInteractable : MonoBehaviour, IInteractable
     [SerializeField] private string burgerName = "Burger";
     [SerializeField] private int burgersNeeded = 10;
     [SerializeField] private string greenBullName = "GreenBull";
+    [SerializeField] private string barName = "Bar";
+    [SerializeField] private int barsNeeded = 5;
+    [SerializeField] private string croissantName = "Croissant";
+    [SerializeField] private int croissantsNeeded = 7;
+    [SerializeField] private string sandwichName = "Sandwich";
+    [SerializeField] private int sandwichNeeded = 10;
+    [SerializeField] private string popsicleName = "Popsicle";
+    [SerializeField] private int popsiclesNeeded = 10;
+
 
     // The Trade Item prefabs
     [SerializeField] private GameObject bigBatteryPref;
@@ -122,6 +161,10 @@ public class NPCInteractable : MonoBehaviour, IInteractable
         FindCereal,
         FindBurgers,
         TravelerTrade,
+        FindBars,
+        FindCroissants,
+        FindSandwiches,
+        FindPopsicles,
         Done,
     }
     private Stage stage = Stage.Intro;
@@ -196,6 +239,13 @@ public class NPCInteractable : MonoBehaviour, IInteractable
         if (isTraveler)
         {
             TravelerQuestInteract();
+            return;
+        }
+
+        // Uses the Server's separate quest progression
+        if (isServer)
+        {
+            ServerQuestInteract();
             return;
         }
 
@@ -666,6 +716,125 @@ public class NPCInteractable : MonoBehaviour, IInteractable
             case Stage.Done:
                 // Plays the Traveler's final dialogue
                 StartCoroutine(Talk(travelerDoneJSON, null));
+                break;
+        }
+    }
+
+    // Handles the Server's separate quest progression
+    private void ServerQuestInteract()
+    {
+        switch (stage)
+        {
+            case Stage.Intro:
+                // Completes the current exploration objective
+                ObjectiveHUD.Instance.CompleteObjective();
+
+                StartCoroutine(Talk(inkJSON, () =>
+                {
+                    // Starts the bar finding stage
+                    stage = Stage.FindBars;
+
+                    // Reveals the five bars
+                    genManager.RevealBars();
+                }));
+                break;
+
+            case Stage.FindBars:
+                if (inventoryManager.CountItem(barName) >= barsNeeded)
+                {
+                    ObjectiveHUD.Instance.CompleteObjective();
+
+                    StartCoroutine(Talk(barsDoneJSON, () =>
+                    {
+                        // Removes the five bars from inventory
+                        inventoryManager.RemoveItem(barName);
+
+                        // Moves the quest to the croissant stage
+                        stage = Stage.FindCroissants;
+
+                        // Reveals the seven croissants
+                        genManager.RevealCroissants();
+                    }));
+                }
+                else
+                {
+                    // Reminds the player to collect the remaining bars
+                    StartCoroutine(Talk(barsReminderJSON, null));
+                }
+                break;
+
+            case Stage.FindCroissants:
+                if (inventoryManager.CountItem(croissantName) >= croissantsNeeded)
+                {
+                    ObjectiveHUD.Instance.CompleteObjective();
+
+                    StartCoroutine(Talk(croissantsDoneJSON, () =>
+                    {
+                        // Removes the seven croissants from inventory
+                        inventoryManager.RemoveItem(croissantName);
+
+                        // Moves the quest to the sandwich stage
+                        stage = Stage.FindSandwiches;
+
+                        // Reveals the ten sandwiches
+                        genManager.RevealSandwiches();
+                    }));
+                }
+                else
+                {
+                    // Reminds the player to collect the remaining croissants
+                    StartCoroutine(Talk(croissantsReminderJSON, null));
+                }
+                break;
+
+            case Stage.FindSandwiches:
+                if (inventoryManager.CountItem(sandwichName) >= sandwichNeeded)
+                {
+                    ObjectiveHUD.Instance.CompleteObjective();
+
+                    StartCoroutine(Talk(sandwichesDoneJSON, () =>
+                    {
+                        // Removes the ten sandwiches from inventory
+                        inventoryManager.RemoveItem(sandwichName);
+
+                        // Moves the quest to the popsicle stage
+                        stage = Stage.FindPopsicles;
+
+                        // Reveals the ten popsicles
+                        genManager.RevealPopsicles();
+                    }));
+                }
+                else
+                {
+                    // Reminds the player to collect the remaining sandwiches
+                    StartCoroutine(Talk(sandwichesReminderJSON, null));
+                }
+                break;
+
+            case Stage.FindPopsicles:
+                if (inventoryManager.CountItem(popsicleName) >= popsiclesNeeded)
+                {
+                    ObjectiveHUD.Instance.CompleteObjective();
+
+                    StartCoroutine(Talk(popsiclesDoneJSON, () =>
+                    {
+                        // Removes the ten popsicles from inventory
+                        inventoryManager.RemoveItem(popsicleName);
+
+                        // Marks the Server quest as completed
+                        stage = Stage.Done;
+                    }));
+                }
+                else
+                {
+                    // Reminds the player to collect the remaining popsicles
+                    StartCoroutine(Talk(popsiclesReminderJSON, null));
+                }
+                break;
+
+            case Stage.Done:
+                // Plays the final Server dialogue
+                StartCoroutine(Talk(serverDoneJSON, null));
                 break;
         }
     }
