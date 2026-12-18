@@ -34,6 +34,7 @@ public class GenManager : MonoBehaviour
     [SerializeField] private GameObject popsiclePrefab; // The prefab for the ten popsicles
     [SerializeField] private bool spawnServerCollectibles; // Determines whether the bar, croissant, sandwich, & popsicle spawn
     [SerializeField] private GameObject enemyModel;
+    [SerializeField] private bool enemyHearsFlashlight = false; // Enables flashlight sound detection for this enemy
     [SerializeField] private RuntimeAnimatorController enemyAnimatorController;
     [SerializeField] private List<AIAnimationStateMapping> enemyAnimationStateMappings = new List<AIAnimationStateMapping>();
     [SerializeField] private AudioClip enemyIdleSound;
@@ -383,6 +384,9 @@ public class GenManager : MonoBehaviour
         {
             enemy.AddComponent<EnemyAIController>();
         }
+
+        // Enables flashlight sound detection only when selected in the Inspector
+        enemy.GetComponent<EnemyAIController>().SetFlashlightHearing(enemyHearsFlashlight);
 
         //Debug.Log("Spawned Bonewalker at " + enemy.transform.position, enemy);
     }

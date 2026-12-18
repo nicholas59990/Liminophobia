@@ -76,6 +76,18 @@ public class FlashlightToggle : MonoBehaviour
 
             lightObject.enabled = !lightObject.enabled;
 
+            // Notifies nearby enemies that can hear the flashlight toggle
+            EnemyAIController[] enemies = FindObjectsByType<EnemyAIController>(FindObjectsSortMode.None);
+
+            foreach (EnemyAIController enemy in enemies)
+            {
+
+                // Sends the player's position so the enemy investigates the correct location
+                Vector3 soundPosition = playerMovement != null ? playerMovement.transform.position : transform.position;
+
+                enemy.HearFlashlight(soundPosition);
+            }
+
             // Play the sound
             if (toggleSound != null)
             {

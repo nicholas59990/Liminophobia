@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -15,6 +16,11 @@ public class EnemyAIController : AIController
     [SerializeField] private float retreatDistanceBeyondLight = 8f; // How far beyond the light range Shadow retreats
     [SerializeField] private float lightRetreatSampleRadius = 10f; // Radius used to find a valid NavMesh retreat position
 
+    [Header("Flashlight Sound Detection")]
+    [SerializeField] private bool hearsFlashlight = false; // Enable this only for Entity 0565
+    private Vector3 flashlightSoundPosition;
+    private bool heardFlashlight;
+    private bool investigatingFlashlight;
     private Light[] pointLights; // Stores the Point Lights in the level
     private bool retreatDestinationSet; // Prevents Shadow from repeatedly resetting its retreat destination
 
@@ -48,7 +54,7 @@ public class EnemyAIController : AIController
         pointLights = FindObjectsByType<Light>(FindObjectsSortMode.None);
     }
 
-    // Handles Shadow's light protection before the normal AI state machine updates
+    // Handles Shadow's light protection & Entity 0565's flashlight hearing
     protected override void Update()
     {
         if (lightProtectionEnabled && IsPlayerProtectedByLight())
@@ -59,6 +65,44 @@ public class EnemyAIController : AIController
 
         // Allows the normal enemy AI to work when the player is not protected
         retreatDestinationSet = false;
+
+        // Starts inveestigating when Entity 0565 hears the flashlight
+        if (hearsFlashlight && heardFlashlight && Agent.isOnNavMesh)
+        {
+            NavMeshHit hit;
+
+            // Finds a valid position on the NavMesh near the sound
+            if (NavMesh.SamplePosition(flashlightSoundPosition, out hit, 3f, Agent.areaMask))
+            {
+                Agent.isStopped = false;
+                Agent.SetDestination(hit.position);
+
+                // Uses the exisiting Patrol state for the investigtion
+                if (StateMachine.GetCurrentStateType() != StateTypes.Patrol)
+                {
+                    TransitionToState(StateTypes.Patrol);
+                }
+
+                investigatingFlashlight = true;
+            }
+
+            heardFlashlight = false;
+        }
+
+        // Prevents normal AI behaviour from overriding the investigation destination
+        if (investigatingFlashlight)
+        {
+            if (!Agent.pathPending && Agent.remainingDistance <= Agent.stoppingDistance)
+            {
+                investigatingFlashlight = false;
+
+                // Chooses a new patrol destination after investigating
+                MoveToNextPatrolPoint();
+            }
+            
+            return;
+        }
+
         base.Update();
     }
 
@@ -245,5 +289,33 @@ public class EnemyAIController : AIController
             Agent.isStopped = true;
             Agent.ResetPath();
         }
+    }
+
+    // Called when the player manually switches the flashlight on/off
+    public void HearFlashlight(Vector3 soundPosition)
+    {
+        // Ignore the sound if this enemy can not hear the flashlight
+        if (!hearsFlashlight)
+        {
+            return;
+        }
+
+        // Never interrupt chasing or attacking
+        StateTypes currentState = StateMachine.GetCurrentStateType();
+
+        if (currentState == StateTypes.Chase || currentState == StateTypes.Attack)
+        {
+            return;
+        }
+
+        // Update the investigation location
+        flashlightSoundPosition = soundPosition;
+        heardFlashlight = true;
+    }
+
+    // Enables or disables flashlight sound detection for this enemy
+    public void SetFlashlightHearing(bool enabled)
+    {
+        hearsFlashlight = enabled;
     }
 }

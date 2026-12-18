@@ -343,7 +343,7 @@ MonoBehaviour:
   - {fileID: 8881552939917531238, guid: 39f93b246569f734b82e35c66ddfe44a, type: 3}
   LightPrefabs:
   - {fileID: 8881552939917531238, guid: 9dc35b9673a74d64f9a7c06d94261ef7, type: 3}
-  mapSize: 64
+  mapSize: 121
   EmptyRoomPrefab: {fileID: 8881552939917531238, guid: 5c9d6edc7ea143547bb6d5f25925d00e, type: 3}
   BarrierPrefab: {fileID: 8881552939917531238, guid: fb5922043f3d6fa4d80d1b7b28b83136, type: 3}
   SpawnRoomPrefab: {fileID: 8881552939917531238, guid: bd7db7e722e442140a496619a462890d, type: 3}
@@ -367,6 +367,7 @@ MonoBehaviour:
   popsiclePrefab: {fileID: 2326708697759216690, guid: 90461cd3a45f86844bc7b5c190a397c0, type: 3}
   spawnServerCollectibles: 1
   enemyModel: {fileID: 2159484341713042284, guid: 5e3365244814664489730363c9a74c16, type: 3}
+  enemyHearsFlashlight: 1
   enemyAnimatorController: {fileID: 9100000, guid: 32a0806cec09d114f8a4ed96a16fac0d, type: 2}
   enemyAnimationStateMappings:
   - state: 0
