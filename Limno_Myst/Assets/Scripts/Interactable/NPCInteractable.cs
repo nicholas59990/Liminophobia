@@ -422,6 +422,27 @@ public class NPCInteractable : MonoBehaviour, IInteractable
         }
     }
 
+    // Gives Server's key reward after receiving the 10 popsicles
+    private void GiveServerReward()
+    {
+        // Puts the key straight into the player's inventory
+        if (rewardPref != null)
+        {
+            Item reward = rewardPref.GetComponent<Item>();
+
+            if (reward != null)
+            {
+                int leftover = inventoryManager.AddItem(reward.itemName, reward.quantity, reward.sprite, reward.itemDescription);
+
+                // Inventory Full
+                if (leftover > 0)
+                {
+                    Instantiate(rewardPref, transform.position + transform.forward, Quaternion.identity);
+                }
+            }
+        }
+    }
+
     // Trades One energy drink (From Level 2 NPC Trade) for 3 Big Batteries & 4 Small Batteries
     private void HandleTravelerTrade()
     {
@@ -820,6 +841,9 @@ public class NPCInteractable : MonoBehaviour, IInteractable
                     {
                         // Removes the ten popsicles from inventory
                         inventoryManager.RemoveItem(popsicleName);
+
+                        // Gives the player the key after completing the Server's quest
+                        GiveServerReward();
 
                         // Marks the Server quest as completed
                         stage = Stage.Done;

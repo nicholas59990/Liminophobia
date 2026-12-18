@@ -590,7 +590,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2bb8678462d5ff4d9830b3a1d9b29da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelPortal
-  nextScene: Level 4
+  nextScene: WinMenu
   requiresUnlock: 1
 --- !u!114 &8376951928000893042
 MonoBehaviour:
