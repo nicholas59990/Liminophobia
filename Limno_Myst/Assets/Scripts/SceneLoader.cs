@@ -32,7 +32,7 @@ public class SceneLoader : MonoBehaviour
             }
         }
 
-        if (sceneName != "StartMenu" && sceneName != "EndScene")
+        if (sceneName != "StartMenu" && sceneName != "EndScene" && sceneName != "SettingsScene")
         {
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
@@ -44,7 +44,7 @@ public class SceneLoader : MonoBehaviour
     public void Start()
     {
         // Show cursor when EndScene loads
-        if (SceneManager.GetActiveScene().name == "EndScene")
+        if (SceneManager.GetActiveScene().name == "EndScene" || SceneManager.GetActiveScene().name == "SettingsScene")
         {
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
