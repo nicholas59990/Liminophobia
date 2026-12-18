@@ -169,13 +169,29 @@ public class GenManager : MonoBehaviour
         }
     }
 
-    // Reduces the number of hiding spots in Level 2
+    // Reduces the number of hiding spots in depending on the current level
     private void ReduceHidingSpots()
     {
-        // Only reduce hiding spots in Level 2
-        if (SceneManager.GetActiveScene().name != "Level 2")
+
+        int reductionPercentage = 0;
+
+        // Each new level removes another 15% of the original hiding spots
+        switch (SceneManager.GetActiveScene().name)
         {
-            return;
+            case "Level 1":
+                reductionPercentage = 15;
+                break;
+            
+            case "Level 2":
+                reductionPercentage = 30;
+                break;
+            
+            case "Level 4":
+                reductionPercentage = 45;
+                break;
+            
+            default:
+                return;
         }
 
         List<HideInteractable> hidingSpots = new List<HideInteractable>();
@@ -189,8 +205,8 @@ public class GenManager : MonoBehaviour
             }
         }
 
-        // Calculate 15 % of the available hiding spots
-        int spotsToDisable = Mathf.RoundToInt(hidingSpots.Count * 0.15f);
+        // Calculate how many hiding spots should be disabled
+        int spotsToDisable = Mathf.RoundToInt(hidingSpots.Count * (reductionPercentage / 100f));
 
         // Randomly disables the selected hiding spots
         for (int i = 0; i < spotsToDisable; i++)
