@@ -366,6 +366,10 @@ MonoBehaviour:
   sandwichPrefab: {fileID: 8031364583212898986, guid: e37ad1f6b709a9046b15ad9a2b1d5ad7, type: 3}
   popsiclePrefab: {fileID: 2326708697759216690, guid: 90461cd3a45f86844bc7b5c190a397c0, type: 3}
   spawnServerCollectibles: 1
+  bigBatteryPrefab: {fileID: 9220616588574056823, guid: d5feef1a6bdd2f64880d8a16252b1c74, type: 3}
+  smallBatteryPrefab: {fileID: 4715650510808744149, guid: 43652cb790c10f842b9ed315359b464f, type: 3}
+  bigBatterySpawnCount: 2
+  smallBatterySpawnCount: 3
   enemyModel: {fileID: 2159484341713042284, guid: 5e3365244814664489730363c9a74c16, type: 3}
   enemyHearsFlashlight: 1
   enemyAnimatorController: {fileID: 9100000, guid: 32a0806cec09d114f8a4ed96a16fac0d, type: 2}

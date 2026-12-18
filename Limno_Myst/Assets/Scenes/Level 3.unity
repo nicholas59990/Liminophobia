@@ -369,7 +369,17 @@ MonoBehaviour:
   cerealPrefab: {fileID: 6720321483425807919, guid: 81516bee7315d2d42a50fe9299f89c2e, type: 3}
   burgerPrefab: {fileID: 8482625141604291738, guid: aa194bbc76e171e439ef075e7b4add7a, type: 3}
   spawnTravelerCollectibles: 1
+  barPrefab: {fileID: 0}
+  croissantPrefab: {fileID: 0}
+  sandwichPrefab: {fileID: 0}
+  popsiclePrefab: {fileID: 0}
+  spawnServerCollectibles: 0
+  bigBatteryPrefab: {fileID: 9220616588574056823, guid: d5feef1a6bdd2f64880d8a16252b1c74, type: 3}
+  smallBatteryPrefab: {fileID: 4715650510808744149, guid: 43652cb790c10f842b9ed315359b464f, type: 3}
+  bigBatterySpawnCount: 2
+  smallBatterySpawnCount: 4
   enemyModel: {fileID: 5781951228062468912, guid: 820a40d5030e47847a7800a2b86e36a6, type: 3}
+  enemyHearsFlashlight: 0
   enemyAnimatorController: {fileID: 9100000, guid: 03f4829107f9c8240837496fe62bb8fa, type: 2}
   enemyAnimationStateMappings: []
   enemyIdleSound: {fileID: 8300000, guid: fdcbb74979085f5469c259dad94185a7, type: 3}

@@ -355,8 +355,23 @@ MonoBehaviour:
   spawnNebulaCollectibles: 1
   cupPrefab: {fileID: 0}
   bottlePrefab: {fileID: 0}
+  tradeBottlePrefab: {fileID: 0}
   spawnSpeedsterCollectibles: 0
+  glowstickPrefab: {fileID: 0}
+  cerealPrefab: {fileID: 0}
+  burgerPrefab: {fileID: 0}
+  spawnTravelerCollectibles: 0
+  barPrefab: {fileID: 0}
+  croissantPrefab: {fileID: 0}
+  sandwichPrefab: {fileID: 0}
+  popsiclePrefab: {fileID: 0}
+  spawnServerCollectibles: 0
+  bigBatteryPrefab: {fileID: 9220616588574056823, guid: d5feef1a6bdd2f64880d8a16252b1c74, type: 3}
+  smallBatteryPrefab: {fileID: 4715650510808744149, guid: 43652cb790c10f842b9ed315359b464f, type: 3}
+  bigBatterySpawnCount: 2
+  smallBatterySpawnCount: 4
   enemyModel: {fileID: 919132149155446097, guid: 3064810ce5ab16f4699920aeaea9abca, type: 3}
+  enemyHearsFlashlight: 0
   enemyAnimatorController: {fileID: 9100000, guid: 6f27627489988904389e3c15a8b4a8b8, type: 2}
   enemyAnimationStateMappings:
   - state: 0

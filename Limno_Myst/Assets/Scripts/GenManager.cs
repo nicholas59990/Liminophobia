@@ -33,6 +33,14 @@ public class GenManager : MonoBehaviour
     [SerializeField] private GameObject sandwichPrefab; // The prefab for the ten sandwiches
     [SerializeField] private GameObject popsiclePrefab; // The prefab for the ten popsicles
     [SerializeField] private bool spawnServerCollectibles; // Determines whether the bar, croissant, sandwich, & popsicle spawn
+
+    // Battery pickups spawned throughout the level
+    [Header("Battery Collectibles")]
+    [SerializeField] private GameObject bigBatteryPrefab;
+    [SerializeField] private GameObject smallBatteryPrefab;
+    [SerializeField] private int bigBatterySpawnCount = 2;
+    [SerializeField] private int smallBatterySpawnCount = 4;
+
     [SerializeField] private GameObject enemyModel;
     [SerializeField] private bool enemyHearsFlashlight = false; // Enables flashlight sound detection for this enemy
     [SerializeField] private RuntimeAnimatorController enemyAnimatorController;
@@ -103,6 +111,7 @@ public class GenManager : MonoBehaviour
         SpawnSpeedsterCollectibles(); // Spawns the six cups & eight bottles in random rooms (Speedster's Quest items)
         SpawnTravelerCollectibles(); // Spawns the five glowsticks, seven boxes of cereal, & ten burgers in random rooms (Traveler's Quest items)
         SpawnServerCollectibles(); // Spawns the five bars, seven croissants, ten sandwiches, & ten popsicles in random rooms (Server's Quest)
+        SpawnBatteryCollectibles(); // Spawns big and small batteries throughout the level
 
         BuildRuntimeNavMesh();
         // Wait one frame so DontDestroy can remove any duplicate player first
@@ -182,15 +191,15 @@ public class GenManager : MonoBehaviour
             case "Level 1":
                 reductionPercentage = 15;
                 break;
-            
+
             case "Level 2":
                 reductionPercentage = 30;
                 break;
-            
+
             case "Level 4":
                 reductionPercentage = 45;
                 break;
-            
+
             default:
                 return;
         }
@@ -706,7 +715,7 @@ public class GenManager : MonoBehaviour
             spawnedSandwiches.Add(sandwich);
         }
 
-         // Spawn ten popsicle (Each in a random room)
+        // Spawn ten popsicle (Each in a random room)
         for (int i = 0; i < 10; i++)
         {
             // Selects a random room from the remaining positions
@@ -720,6 +729,55 @@ public class GenManager : MonoBehaviour
             GameObject popsicle = Instantiate(popsiclePrefab, popsiclePosition + new Vector3(1.5f, 0.71f, 1.5f), Quaternion.identity, WorldGrid);
             popsicle.SetActive(false);
             spawnedPopsicles.Add(popsicle);
+        }
+    }
+
+    // Spawns big & small battery pickups in random rooms
+    private void SpawnBatteryCollectibles()
+    {
+        // Creates a separate list of available room positions
+        List<Vector3> availableRooms = new List<Vector3>(generatedRoomPositions);
+
+        // Removes the spawn & exit room positions
+        availableRooms.Remove(spawnRoom.transform.position);
+        availableRooms.Remove(exitRoom.transform.position);
+
+        // Removes the NPC's room so collectibles can not spawn there
+        availableRooms.Remove(npcRoomPosition);
+
+        // Checks that both batteyr prefabs are assigned
+        if (bigBatteryPrefab == null || smallBatteryPrefab == null)
+        {
+            return;
+        }
+
+        // Checks that enough rooms are available
+        if (availableRooms.Count < bigBatterySpawnCount + smallBatterySpawnCount)
+        {
+            Debug.Log("Not enough available rooms to spawn quest objects");
+            return;
+        }
+
+        // Spawns big batteries in random rooms
+        for (int i = 0; i < bigBatterySpawnCount; i++)
+        {
+            int batteryIndex = Random.Range(0, availableRooms.Count);
+            Vector3 batteryPosition = availableRooms[batteryIndex];
+            availableRooms.RemoveAt(batteryIndex);
+
+            // Creates the big battery in the selected room
+            Instantiate(bigBatteryPrefab, batteryPosition + new Vector3(1.5f, 0.65f, 1.5f), Quaternion.identity, WorldGrid);
+        }
+
+        // Spawns small batteries in random rooms
+        for (int i = 0; i < smallBatterySpawnCount; i++)
+        {
+            int batteryIndex = Random.Range(0, availableRooms.Count);
+            Vector3 batteryPosition = availableRooms[batteryIndex];
+            availableRooms.RemoveAt(batteryIndex);
+
+            // Creates the small battery in the selected room
+            Instantiate(smallBatteryPrefab, batteryPosition + new Vector3(1.5f, 0.65f, 1.5f), Quaternion.identity, WorldGrid);
         }
     }
 
