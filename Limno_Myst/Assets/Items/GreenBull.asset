@@ -15,4 +15,6 @@ MonoBehaviour:
   itemName: GreenBull
   statToChange: 2
   amountToChangeStat: 20
-  duration: 5
+  duration: 60
+  dropPrefab: {fileID: 2504420113897430954, guid: 065e4bc935d7450468afbc7b10b34677, type: 3}
+  consumable: 1

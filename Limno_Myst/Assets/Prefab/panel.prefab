@@ -1,0 +1,191 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &297220055436714828
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3652919889615821948}
+  - component: {fileID: 7378708927248730159}
+  - component: {fileID: 6997775083808036479}
+  - component: {fileID: 4450674416940315690}
+  - component: {fileID: 6319815972940173542}
+  m_Layer: 0
+  m_Name: panel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3652919889615821948
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 297220055436714828}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 13.40254, y: -0, z: 11.32701}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &7378708927248730159
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 297220055436714828}
+  m_Mesh: {fileID: -4438438701489736479, guid: 6c0dccc34dccb644c92e648bd6e4e73a, type: 3}
+--- !u!23 &6997775083808036479
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 297220055436714828}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: dc772efc330be464785be67d4a6ee8a6, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &4450674416940315690
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 297220055436714828}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.37436402, y: 1.275119, z: 0.38685584}
+  m_Center: {x: -0.0027731284, y: 0.6375595, z: 0}
+--- !u!114 &6319815972940173542
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 297220055436714828}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0493cdbd55096fd4295796ff52b55304, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCInteractable
+  inkJSON: {fileID: 4900000, guid: 5f2f8ec99256b6e4a9c75347dd5754e1, type: 3}
+  inkJSONAfterKey: {fileID: 0}
+  itemNeeded: Key
+  dialogueCameraPoint: {fileID: 0}
+  hasQuest: 1
+  isSpeedster: 0
+  isTraveler: 0
+  isServer: 1
+  toysReminderJSON: {fileID: 0}
+  toysDoneJSON: {fileID: 0}
+  petOfferJSON: {fileID: 0}
+  petSuccessJSON: {fileID: 0}
+  questDoneJSON: {fileID: 0}
+  cupsReminderJSON: {fileID: 0}
+  cupsDoneJSON: {fileID: 0}
+  bottlesReminderJSON: {fileID: 0}
+  bottlesDoneJSON: {fileID: 0}
+  speedsterTradeJSON: {fileID: 0}
+  SpeedsterDoneJSON: {fileID: 0}
+  glowsticksReminderJSON: {fileID: 0}
+  glowsticksDoneJSON: {fileID: 0}
+  cerealReminderJSON: {fileID: 0}
+  cerealDoneJSON: {fileID: 0}
+  burgersReminderJSON: {fileID: 0}
+  burgersDoneJSON: {fileID: 0}
+  travelerTradeJSON: {fileID: 0}
+  travelerDoneJSON: {fileID: 0}
+  barsReminderJSON: {fileID: 4900000, guid: e00b352e074a81d42a08725177bec21a, type: 3}
+  barsDoneJSON: {fileID: 4900000, guid: d6420191be278e340b091141a7fe916f, type: 3}
+  croissantsReminderJSON: {fileID: 4900000, guid: e89afd5f4e484234d9dddfbad539bb95, type: 3}
+  croissantsDoneJSON: {fileID: 4900000, guid: de4c0762c6aa0b74492205f96b6b27dd, type: 3}
+  sandwichesReminderJSON: {fileID: 4900000, guid: 02335c1ac5369e1469f3029ba06e7b49, type: 3}
+  sandwichesDoneJSON: {fileID: 4900000, guid: 828bc180237847f4cb68df8b88a9552d, type: 3}
+  popsiclesReminderJSON: {fileID: 4900000, guid: b34394505373b3e4b97a9140291a0a07, type: 3}
+  popsiclesDoneJSON: {fileID: 4900000, guid: 17786a96b96bf8f4cb69c3d06199f9f1, type: 3}
+  serverDoneJSON: {fileID: 4900000, guid: 8ae92cd73d24ad74aa88096f08af9a63, type: 3}
+  cupName: Cup
+  cupsNeeded: 6
+  bottleName: Booze
+  bottlesNeeded: 8
+  toyName: Rocket
+  toysNeeded: 5
+  glovesName: Gloves
+  tradeBottleName: Bottle
+  glowstickName: Glowstick
+  glowsticksNeeded: 5
+  cerealName: Cereal
+  cerealNeeded: 7
+  burgerName: Burger
+  burgersNeeded: 10
+  greenBullName: GreenBull
+  barName: Bar
+  barsNeeded: 5
+  croissantName: Croissant
+  croissantsNeeded: 7
+  sandwichName: Sandwich
+  sandwichNeeded: 10
+  popsicleName: Popsicle
+  popsiclesNeeded: 10
+  bigBatteryPref: {fileID: 0}
+  smallBatteryPref: {fileID: 0}
+  energyDrinkPref: {fileID: 0}
+  rewardPref: {fileID: 5373371347413460991, guid: e15a63662ac2bc54f9c5d0dac9bc72cf, type: 3}
+  petSound: {fileID: 0}

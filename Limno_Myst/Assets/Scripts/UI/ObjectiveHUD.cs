@@ -19,6 +19,14 @@ public class ObjectiveHUD : MonoBehaviour
 
     private void Awake()
     {
+
+        // Prevent duplicates
+        if (Instance != null && Instance != this)
+        {
+            Destroy(this);
+            return;
+        }
+
         Instance = this;
         UpdateScreen();
     }
@@ -82,5 +90,13 @@ public class ObjectiveHUD : MonoBehaviour
         {
             completedText.text = "Completed:\n" + completedList;
         }
+    }
+
+    // Reset all objectives when restarting the level
+    public void ResetObjectives()
+    {
+        currentObjective = "";
+
+        UpdateScreen();
     }
 }

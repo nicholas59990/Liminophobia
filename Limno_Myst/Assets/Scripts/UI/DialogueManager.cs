@@ -11,9 +11,17 @@ public class DialogueManager : MonoBehaviour
     // Other scripts (like PlayerMovement) check this to freeze the player
     public static bool IsPlaying { get; private set; }
 
+    // The choice selected in the current dialogue (-1 means no choice)
+    public int LastChoiceIndex { get; private set; } = -1;
+
+    private EnemyAIAnimationController enemy;
+
     [SerializeField] private GameObject dialoguePanel;
     [SerializeField] private TextMeshProUGUI dialogueText;
     [SerializeField] private Button[] choiceButtons;
+
+    // private bool useSmallChoiceText;
+    // private float[] originalChoiceFontSizes;
 
     // Seconds between each letter
     [SerializeField] private float typingSpeed = 0.04f;
@@ -25,6 +33,7 @@ public class DialogueManager : MonoBehaviour
 
     private Story story;
     private int startFrame;
+    private float previousTimeScale = 1f;
 
     // True while the letters are still appearing
     private bool isTyping;
@@ -32,9 +41,25 @@ public class DialogueManager : MonoBehaviour
 
     private void Awake()
     {
+
+        // Prevent duplicates
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         Instance = this;
         IsPlaying = false;
         dialoguePanel.SetActive(false);
+
+        // Saves the original font sizes for each choice button
+        // originalChoiceFontSizes = new float[choiceButtons.Length];
+
+        // for (int i = 0; i < choiceButtons.Length; i++)
+        // {
+        //     originalChoiceFontSizes[i] = choiceButtons[i].GetComponentInChildren<TextMeshProUGUI>().fontSize;
+        // }
 
         // Find the Audio Source on this object
         typingSource = GetComponent<AudioSource>();
@@ -50,6 +75,14 @@ public class DialogueManager : MonoBehaviour
         if (IsPlaying) return;
 
         story = new Story(inkJSON.text);
+        LastChoiceIndex = -1;
+        previousTimeScale = Time.timeScale;
+        Time.timeScale = 0f;
+        enemy = FindFirstObjectByType<EnemyAIAnimationController>();
+        if (enemy != null)
+        {
+            enemy.PauseEnemySound(true);
+        }
         IsPlaying = true;
         startFrame = Time.frameCount;
         dialoguePanel.SetActive(true);
@@ -118,7 +151,7 @@ public class DialogueManager : MonoBehaviour
         for (int i = 1; i <= totalLetters; i++)
         {
             dialogueText.maxVisibleCharacters = i;
-            yield return new WaitForSeconds(typingSpeed);
+            yield return new WaitForSecondsRealtime(typingSpeed);
         }
 
         EndTyping();
@@ -171,7 +204,9 @@ public class DialogueManager : MonoBehaviour
             if (i < count)
             {
                 choiceButtons[i].gameObject.SetActive(true);
-                choiceButtons[i].GetComponentInChildren<TextMeshProUGUI>().text = story.currentChoices[i].text;
+                TextMeshProUGUI choiceText = choiceButtons[i].GetComponentInChildren<TextMeshProUGUI>();
+                choiceText.text = story.currentChoices[i].text;
+                // choiceText.fontSize = useSmallChoiceText ? originalChoiceFontSizes[i] * 0.6f : originalChoiceFontSizes[i];
 
                 int index = i; // copy for the click event
                 choiceButtons[i].onClick.RemoveAllListeners();
@@ -186,6 +221,7 @@ public class DialogueManager : MonoBehaviour
 
     private void MakeChoice(int index)
     {
+        LastChoiceIndex = index;
         story.ChooseChoiceIndex(index);
         ContinueStory();
     }
@@ -209,19 +245,24 @@ public class DialogueManager : MonoBehaviour
         // Read the objective the story set
         object objectiveValue = story.variablesState["objective"];
         string newObjective = objectiveValue != null ? objectiveValue.ToString() : "";
-
         // Only show it if there is one
         if (newObjective != "" && ObjectiveHUD.Instance != null)
         {
             ObjectiveHUD.Instance.SetObjective(newObjective);
 
-            if (newObjective == "Find the key") 
+            if (newObjective == "Find the key")
             {
                 keyObj.SetActive(true);
             }
         }
 
         IsPlaying = false;
+        enemy = FindFirstObjectByType<EnemyAIAnimationController>();
+        if (enemy != null)
+        {
+            enemy.PauseEnemySound(false);
+        }
+        Time.timeScale = previousTimeScale;
         dialoguePanel.SetActive(false);
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;

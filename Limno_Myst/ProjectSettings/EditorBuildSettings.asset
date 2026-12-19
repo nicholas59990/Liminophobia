@@ -10,12 +10,30 @@ EditorBuildSettings:
     guid: 9562fbb416fe27a409d33cbd58f60ffb
   - enabled: 1
     path: Assets/Scenes/TutorialLevel.unity
-    guid: e1f403c2f54691d42b63bb9f02b6b07a
+    guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
     path: Assets/Scenes/CollectionsScene.unity
     guid: 1978b6c78acef824c8a816b47dd47128
   - enabled: 1
     path: Assets/Scenes/SettingsScene.unity
     guid: f54168322a67d784797d9e0b1807bb8d
+  - enabled: 1
+    path: Assets/Scenes/Level 1.unity
+    guid: e276d10a372cbf84fa38ac8e14995709
+  - enabled: 1
+    path: Assets/Scenes/Level 2.unity
+    guid: 86a349b4dc028ab448b6d6591af30d93
+  - enabled: 1
+    path: Assets/Scenes/Level 3.unity
+    guid: 07f462c2c7bf0d94eafb56d03be92c14
+  - enabled: 1
+    path: Assets/Scenes/Level 4.unity
+    guid: 58e85b8654cbf074c9a64e3b7c343073
+  - enabled: 1
+    path: Assets/Scenes/WinMenu.unity
+    guid: c03c1130ae903c4418e4b8ed5bae2548
+  - enabled: 1
+    path: Assets/Scenes/EndScene.unity
+    guid: f80ae40d409a36145bcfda59a2682f80
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
